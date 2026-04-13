@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
@@ -69,7 +69,16 @@
             color: #22d3ee;
         }
     </style>
-</head>
+
+    <style>
+        :root { --brand-cyan: #22d3ee; --brand-bg: #050811; --card-bg: rgba(15, 23, 42, 0.5); --card-border: rgba(255,255,255,0.05); }
+        body { background-color: var(--brand-bg) !important; color: #f8fafc !important; }
+        .tactile-card { background: var(--card-bg) !important; border: 1px solid var(--card-border) !important; backdrop-filter: blur(20px) !important; transition: border-color 0.3s ease, background 0.3s ease !important; }
+        .tactile-card:hover { border-color: rgba(34, 211, 238, 0.4) !important; background: rgba(15, 23, 42, 0.8) !important; box-shadow: -4px 0 0 var(--brand-cyan) !important; } /* Flat Color Band Hover Instead of Bouncing */
+        .image-preview-box { background: rgba(0,0,0,0.4) !important; border: 1px solid rgba(255,255,255,0.05) !important; transition: border-color 0.3s ease !important; }
+        .group:hover .image-preview-box { border-color: var(--brand-cyan) !important; }
+        .hero-banner-v2 { background-image: linear-gradient(to right, rgba(5, 8, 17, 0.95) 0%, rgba(5, 8, 17, 0.3) 60%, transparent 100%), linear-gradient(to bottom, transparent 60%, rgba(5, 8, 17, 1) 100%), url("./assets/logo/ban.png") !important; background-size: cover !important; background-position: center 25% !important; background-attachment: fixed !important; }
+    </style></head>
 <body class="royal-bg Thai-font custom-scrollbar overflow-x-hidden">
     <!-- 🌌 Dynamic Mesh Background -->
     <div class="mesh-container">
@@ -104,7 +113,7 @@
                     <a href="admin-system.html" class="menu-item"><i data-lucide="cpu" class="w-5 h-5"></i> ควบคุมฐานข้อมูล</a>
                     <a href="#" class="menu-item danger"><i data-lucide="trash-2" class="w-5 h-5"></i> ล้างข้อมูลระบบ</a>
                 </div>
-            </nav>
+            <a href="index.html" class="nav-link mt-auto text-slate-500 hover:text-brand-cyan border-t border-white/5 pt-4"><i data-lucide="arrow-left" class="w-4 h-4"></i> กลับสู่หน้าเว็บไซต์</a></nav>
 
             <div class="px-4 mt-auto">
                 <a href="index.html" class="menu-item !text-white/30 hover:!text-white border border-white/5 bg-white/[0.02] mx-4 rounded-xl">
@@ -179,7 +188,13 @@
                                 <label class="text-[10px] font-black uppercase tracking-widest text-white/30">2. ป้อนคลังลิงก์ข้อมูล</label>
                                 <button id="clear-urls" class="text-[9px] font-black uppercase text-rose-500 hover:underline">ล้างทั้งหมด</button>
                             </div>
-                            <textarea id="bulk-urls" class="w-full h-64 bg-white/5 border border-white/10 rounded-2xl p-6 text-xs text-cyan-400 font-mono focus:border-cyan-400 outline-none transition-all resize-none placeholder:text-white/10" placeholder="https://i.ibb.co/xxxxx/player.png&#10;https://i.ibb.co/yyyyy/player2.png"></textarea>
+                            
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+            <button type="button" onclick="window.open('https://imgbb.com/upload', 'ImgBB', 'width=800,height=800')" class="bg-slate-900/50 hover:bg-slate-800 text-brand-cyan/80 py-3 rounded-xl border border-brand-cyan/20 flex flex-col items-center justify-center gap-1 transition-colors"><i data-lucide="upload-cloud" class="w-4 h-4"></i><span class="text-[9px] font-black uppercase">ImgBB</span></button>
+            <button type="button" onclick="window.open('https://postimages.org/', 'PostImages', 'width=800,height=800')" class="bg-slate-900/50 hover:bg-slate-800 text-emerald-400/80 py-3 rounded-xl border border-emerald-400/20 flex flex-col items-center justify-center gap-1 transition-colors"><i data-lucide="image" class="w-4 h-4"></i><span class="text-[9px] font-black uppercase">PostImages</span></button>
+            <button type="button" onclick="window.open('https://imgur.com/upload', 'Imgur', 'width=800,height=800')" class="bg-slate-900/50 hover:bg-slate-800 text-indigo-400/80 py-3 rounded-xl border border-indigo-400/20 flex flex-col items-center justify-center gap-1 transition-colors"><i data-lucide="share-2" class="w-4 h-4"></i><span class="text-[9px] font-black uppercase">Imgur</span></button>
+            <button type="button" onclick="window.open('https://imgchest.com/', 'ImgChest', 'width=800,height=800')" class="bg-slate-900/50 hover:bg-slate-800 text-rose-400/80 py-3 rounded-xl border border-rose-400/20 flex flex-col items-center justify-center gap-1 transition-colors"><i data-lucide="box" class="w-4 h-4"></i><span class="text-[9px] font-black uppercase">ImgChest</span></button>
+        </div><textarea id="bulk-urls" class="w-full h-64 bg-white/5 border border-white/10 rounded-2xl p-6 text-xs text-cyan-400 font-mono focus:border-cyan-400 outline-none transition-all resize-none placeholder:text-white/10" placeholder="https://i.ibb.co/xxxxx/player.png&#10;https://i.ibb.co/yyyyy/player2.png"></textarea>
                             <p id="url-count" class="text-[10px] font-bold text-emerald-500/50 uppercase text-right">0 ลิงก์ที่ตรวจพบ</p>
                         </div>
 
@@ -193,7 +208,7 @@
                 <div class="xl:col-span-2 space-y-8">
                     <section id="preview-section" class="hidden animate-fade">
                         <div class="flex items-center gap-3 mb-6">
-                            <div class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></div>
+                            <div class="w-2 h-2 rounded-full bg-cyan-400 "></div>
                             <h2 class="text-xl font-black uppercase tracking-widest text-white">Visual Queue Preview</h2>
                         </div>
                         <div id="bulk-preview-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-4">

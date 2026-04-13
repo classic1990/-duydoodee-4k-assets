@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
@@ -50,7 +50,35 @@
       }
     }
     </script>
-</head>
+
+    
+    <style>
+        :root { 
+            --brand-cyan: #22d3ee; 
+            --brand-bg: #02040a; /* มืดสนิทกว่าเดิม */
+            --card-bg: rgba(10, 15, 30, 0.4);
+            --card-border: rgba(255, 255, 255, 0.05);
+        }
+        body { background-color: var(--brand-bg) !important; color: #f8fafc !important; }
+        .hero-banner-v2 {
+            background-image: linear-gradient(to right, rgba(2, 4, 10, 0.98) 0%, rgba(2, 4, 10, 0.4) 60%, transparent 100%),
+                              linear-gradient(to bottom, transparent 70%, rgba(2, 4, 10, 1) 100%),
+                              url("./assets/logo/ban.png") !important;
+            background-size: cover !important;
+            background-position: center 25% !important;
+            background-attachment: fixed !important;
+        }
+        .tactile-card { 
+            background: var(--card-bg) !important; 
+            border: 1px solid var(--card-border) !important; 
+            backdrop-filter: blur(12px) !important;
+            transition: all 0.3s ease !important;
+        }
+        .tactile-card:hover { 
+            border-left: 4px solid var(--brand-cyan) !important; /* เปลี่ยนเป็นแถบสี ไม่เด้งไม่ฟ้ากระจาย */
+            background: rgba(15, 23, 42, 0.6) !important;
+        }
+    </style></head>
 <body class="custom-scrollbar Thai-font royal-bg overflow-x-hidden">
 
     <!-- 🌌 Dynamic Mesh Background -->
@@ -65,7 +93,7 @@
         <div class="flex items-center gap-4 group cursor-pointer" onclick="window.location.href='index.html'">
             <div class="logo-container-premium w-10 h-10 md:w-12 md:h-12 shadow-2xl">
                 <div class="logo-inner-box">
-                    <img src="assets/logo/logo.png" alt="โลโก้" class="w-6 h-6 md:w-8 md:h-8 object-contain brightness-125 transition-transform group-hover:scale-110">
+                    <img src="assets/logo/logo.png" alt="โลโก้" class="w-6 h-6 md:w-8 md:h-8 object-contain brightness-125 transition-transform ">
                 </div>
             </div>
             <span class="hidden md:block text-2xl logo-text-premium">DUYดูDEE</span>
@@ -235,7 +263,7 @@
                     </h4>
                     <div class="profile-card-glass rounded-3xl p-6 space-y-6">
                         <a href="mailto:support@duydoodee.com" class="flex items-center gap-4 group p-3 bg-white/[0.03] rounded-2xl border border-white/5 hover:border-amber-500/30 transition-all">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500 group-hover:scale-110 transition-transform">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500  transition-transform">
                                 <i data-lucide="mail" class="w-5 h-5"></i>
                             </div>
                             <div class="flex flex-col">
@@ -246,7 +274,7 @@
                         
                         <div class="flex items-center justify-between pt-2">
                             <div class="flex items-center gap-3 text-emerald-500">
-                                <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                                <div class="w-2 h-2 rounded-full bg-emerald-500 "></div>
                                 <span class="text-[9px] font-black uppercase tracking-[0.2em]">Encrypted Data Access</span>
                             </div>
                             <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500/50"></i>
@@ -269,7 +297,7 @@
                 
                 <div class="flex items-center gap-6">
                     <div class="flex items-center gap-2 px-4 py-1.5 bg-emerald-500/5 border border-emerald-500/10 rounded-full text-emerald-500 text-[9px] font-black uppercase tracking-widest">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 "></span>
                         Status: Operational
                     </div>
                     <div class="flex items-center gap-2 text-white/20 text-[9px] font-black uppercase tracking-widest">

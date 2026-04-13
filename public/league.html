@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
@@ -14,7 +14,16 @@
     <link rel="stylesheet" href="css/output.css">
     <link rel="icon" type="image/png" href="assets/logo/logo.png">
     <script src="https://unpkg.com/lucide@latest"></script>
-</head>
+
+    <style>
+        :root { --brand-cyan: #22d3ee; --brand-bg: #050811; --card-bg: rgba(15, 23, 42, 0.5); --card-border: rgba(255,255,255,0.05); }
+        body { background-color: var(--brand-bg) !important; color: #f8fafc !important; }
+        .tactile-card { background: var(--card-bg) !important; border: 1px solid var(--card-border) !important; backdrop-filter: blur(20px) !important; transition: border-color 0.3s ease, background 0.3s ease !important; }
+        .tactile-card:hover { border-color: rgba(34, 211, 238, 0.4) !important; background: rgba(15, 23, 42, 0.8) !important; box-shadow: -4px 0 0 var(--brand-cyan) !important; } /* Flat Color Band Hover Instead of Bouncing */
+        .image-preview-box { background: rgba(0,0,0,0.4) !important; border: 1px solid rgba(255,255,255,0.05) !important; transition: border-color 0.3s ease !important; }
+        .group:hover .image-preview-box { border-color: var(--brand-cyan) !important; }
+        .hero-banner-v2 { background-image: linear-gradient(to right, rgba(5, 8, 17, 0.95) 0%, rgba(5, 8, 17, 0.3) 60%, transparent 100%), linear-gradient(to bottom, transparent 60%, rgba(5, 8, 17, 1) 100%), url("./assets/logo/ban.png") !important; background-size: cover !important; background-position: center 25% !important; background-attachment: fixed !important; }
+    </style></head>
 <body class="royal-bg custom-scrollbar Thai-font overflow-x-hidden">
 
     <!-- 🌌 Dynamic Mesh Background -->
@@ -93,7 +102,7 @@
             <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
                 <p class="text-[10px] font-medium text-slate-600 uppercase tracking-[0.2em]">© 2026 DUYDOODEE STUDIO. All Rights Reserved.</p>
                 <div class="flex items-center gap-2 text-emerald-500 text-[10px] font-black uppercase">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 "></span>
                     SERVER: OPERATIONAL
                 </div>
             </div>
@@ -120,7 +129,7 @@
                     const leagueData = leagueSnap.data();
                     header.innerHTML = `
                         <div class="space-y-4">
-                            <p class="text-[12px] font-black uppercase tracking-[0.8em] text-amber-500 animate-pulse Thai-font">กำลังเชื่อมต่อฐานข้อมูลเซกเตอร์</p>
+                            <p class="text-[12px] font-black uppercase tracking-[0.8em] text-amber-500  Thai-font">กำลังเชื่อมต่อฐานข้อมูลเซกเตอร์</p>
                             <h1 class="thai-title text-white !text-8xl md:!text-[12rem] tracking-tight">${leagueData.nameTh || leagueData.name}</h1>
                             <div class="flex items-center justify-center gap-6 pt-4">
                                 <div class="h-px w-24 bg-gradient-to-l from-amber-500 to-transparent"></div>
@@ -174,5 +183,30 @@
 
         loadLeague();
     </script>
-</body>
+
+    <!-- 🚨 Professional System Alert Modal -->
+    <div id="system-alert-modal" class="fixed inset-0 z-[500] hidden items-center justify-center p-6">
+        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-2xl"></div>
+        <div class="tactile-card relative w-full max-w-lg p-10 rounded-[40px] border-brand-cyan/20 bg-slate-900/40 text-center space-y-8 animate-in fade-in zoom-in duration-300">
+            <div class="relative w-24 h-24 mx-auto">
+                <div class="absolute inset-0 bg-brand-cyan/20 blur-3xl rounded-full animate-pulse"></div>
+                <div class="relative w-full h-full bg-slate-950 border border-brand-cyan/30 rounded-3xl flex items-center justify-center">
+                    <i data-lucide="refresh-cw" class="w-10 h-10 text-brand-cyan animate-spin-slow"></i>
+                </div>
+            </div>
+            <div class="space-y-3">
+                <h2 class="text-white font-black text-3xl uppercase tracking-tighter Thai-font">อยู่ระหว่างการฉีดข้อมูล</h2>
+                <p class="text-slate-400 text-sm Thai-font leading-relaxed">ระบบตรวจพบว่าทรัพยากร (Assets) ในส่วนนี้ยังไม่ถูกเชื่อมต่อ <br> โปรดกลับมาตรวจสอบอีกครั้งเมื่อสถานะเป็น <span class="text-brand-cyan font-bold">READY</span></p>
+            </div>
+            <div class="pt-4 flex flex-col gap-3">
+                <button onclick="history.back()" class="w-full py-4 bg-brand-cyan text-black rounded-2xl font-black text-xs uppercase tracking-widest hover:brightness-110 transition-all">ย้อนกลับสู่เซกเตอร์ก่อนหน้า</button>
+                <p class="text-[8px] text-slate-600 font-black uppercase tracking-[0.4em]">Protocol: 204_NO_CONTENT_FOUND</p>
+            </div>
+        </div>
+    </div>
+    <style>
+        .animate-spin-slow { animation: spin 3s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+    </body>
 </html>

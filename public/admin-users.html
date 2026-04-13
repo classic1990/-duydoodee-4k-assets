@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
@@ -7,7 +7,16 @@
     <link rel="stylesheet" href="css/output.css">
     <link rel="icon" type="image/png" href="assets/logo/logo.png">
     <script src="https://unpkg.com/lucide@latest"></script>
-</head>
+
+    <style>
+        :root { --brand-cyan: #22d3ee; --brand-bg: #050811; --card-bg: rgba(15, 23, 42, 0.5); --card-border: rgba(255,255,255,0.05); }
+        body { background-color: var(--brand-bg) !important; color: #f8fafc !important; }
+        .tactile-card { background: var(--card-bg) !important; border: 1px solid var(--card-border) !important; backdrop-filter: blur(20px) !important; transition: border-color 0.3s ease, background 0.3s ease !important; }
+        .tactile-card:hover { border-color: rgba(34, 211, 238, 0.4) !important; background: rgba(15, 23, 42, 0.8) !important; box-shadow: -4px 0 0 var(--brand-cyan) !important; } /* Flat Color Band Hover Instead of Bouncing */
+        .image-preview-box { background: rgba(0,0,0,0.4) !important; border: 1px solid rgba(255,255,255,0.05) !important; transition: border-color 0.3s ease !important; }
+        .group:hover .image-preview-box { border-color: var(--brand-cyan) !important; }
+        .hero-banner-v2 { background-image: linear-gradient(to right, rgba(5, 8, 17, 0.95) 0%, rgba(5, 8, 17, 0.3) 60%, transparent 100%), linear-gradient(to bottom, transparent 60%, rgba(5, 8, 17, 1) 100%), url("./assets/logo/ban.png") !important; background-size: cover !important; background-position: center 25% !important; background-attachment: fixed !important; }
+    </style></head>
 <body class="royal-bg Thai-font custom-scrollbar overflow-x-hidden">
     <!-- 🌌 Dynamic Mesh Background -->
     <div class="mesh-container">
@@ -42,7 +51,7 @@
                     <a href="admin-system.html" class="menu-item"><i data-lucide="cpu" class="w-5 h-5"></i> ควบคุมฐานข้อมูล</a>
                     <a href="#" class="menu-item danger"><i data-lucide="trash-2" class="w-5 h-5"></i> ล้างข้อมูลระบบ</a>
                 </div>
-            </nav>
+            <a href="index.html" class="nav-link mt-auto text-slate-500 hover:text-brand-cyan border-t border-white/5 pt-4"><i data-lucide="arrow-left" class="w-4 h-4"></i> กลับสู่หน้าเว็บไซต์</a></nav>
 
             <div class="px-4 mt-auto">
                 <a href="index.html" class="menu-item !text-white/30 hover:!text-white border border-white/5 bg-white/[0.02] mx-4 rounded-xl">
@@ -187,7 +196,7 @@
                     <td class="px-4">
                         ${u.status === 'banned' 
                             ? '<div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-rose-500"></span><span class="text-rose-500/80 text-[10px] font-black uppercase tracking-[0.2em] Thai-font">ระงับสิทธิ์</span></div>' 
-                            : '<div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span class="text-emerald-500/80 text-[10px] font-black uppercase tracking-[0.2em] Thai-font">ปกติ</span></div>'}
+                            : '<div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-emerald-500 "></span><span class="text-emerald-500/80 text-[10px] font-black uppercase tracking-[0.2em] Thai-font">ปกติ</span></div>'}
                     </td>
                     <td class="text-right pr-8">
                         <div class="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-all transform translate-x-4 group-hover:translate-x-0">

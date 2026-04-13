@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
@@ -14,7 +14,16 @@
         .form-input-v2 { width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px 20px; color: white; outline: none; transition: all 0.3s; }
         .form-input-v2:focus { border-color: var(--clr-gold); background: rgba(255,255,255,0.06); }
     </style>
-</head>
+
+    <style>
+        :root { --brand-cyan: #22d3ee; --brand-bg: #050811; --card-bg: rgba(15, 23, 42, 0.5); --card-border: rgba(255,255,255,0.05); }
+        body { background-color: var(--brand-bg) !important; color: #f8fafc !important; }
+        .tactile-card { background: var(--card-bg) !important; border: 1px solid var(--card-border) !important; backdrop-filter: blur(20px) !important; transition: border-color 0.3s ease, background 0.3s ease !important; }
+        .tactile-card:hover { border-color: rgba(34, 211, 238, 0.4) !important; background: rgba(15, 23, 42, 0.8) !important; box-shadow: -4px 0 0 var(--brand-cyan) !important; } /* Flat Color Band Hover Instead of Bouncing */
+        .image-preview-box { background: rgba(0,0,0,0.4) !important; border: 1px solid rgba(255,255,255,0.05) !important; transition: border-color 0.3s ease !important; }
+        .group:hover .image-preview-box { border-color: var(--brand-cyan) !important; }
+        .hero-banner-v2 { background-image: linear-gradient(to right, rgba(5, 8, 17, 0.95) 0%, rgba(5, 8, 17, 0.3) 60%, transparent 100%), linear-gradient(to bottom, transparent 60%, rgba(5, 8, 17, 1) 100%), url("./assets/logo/ban.png") !important; background-size: cover !important; background-position: center 25% !important; background-attachment: fixed !important; }
+    </style></head>
 <body class="royal-bg flex items-center justify-center min-h-screen p-8 overflow-hidden">
     
     <!-- 🌌 Dynamic Mesh Background -->
@@ -33,7 +42,7 @@
                 </div>
             </div>
             <div>
-                <p class="logo-text-premium text-[9px] font-[900] uppercase tracking-[0.6em] animate-pulse Thai-font">ระบบจัดการการเข้าถึงสมาชิก</p>
+                <p class="logo-text-premium text-[9px] font-[900] uppercase tracking-[0.6em]  Thai-font">ระบบจัดการการเข้าถึงสมาชิก</p>
                 <h1 class="thai-title text-white !text-4xl tracking-normal mt-2">ศูนย์ควบคุมสมาชิก</h1>
             </div>
         </div>
