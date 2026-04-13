@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "classic-e8ab7"
+  },
+  "targets": {
+    "classic-e8ab7": {
+      "hosting": {
+        "classic-e8ab7": [
+          "classic-e8ab7"
+        ]
+      }
+    }
+  }
+}

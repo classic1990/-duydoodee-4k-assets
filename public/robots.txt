@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin-manage.html
+Disallow: /admin-system.html
+Disallow: /admin-upload.html
+Disallow: /admin-users.html
+Disallow: /admin-cleanup.html
+Disallow: /profile.html
+
+Sitemap: https://classic-e8ab7.web.app/sitemap.xml

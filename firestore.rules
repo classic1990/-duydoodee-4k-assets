@@ -1,0 +1,59 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // --- 🛡️ SECURITY PROTOCOLS ---
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // ตรวจสอบว่าเป็นเจ้าของระบบจากอีเมลโดยตรง (สิทธิ์ขาด)
+    function isMaster() {
+      return isAuthenticated() && 
+             (request.auth.uid == "fpjTWGXIFCYZNWIubqhUGuSFvZk1" || 
+              (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+               get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'super-admin'));
+    }
+    
+    // ตรวจสอบว่าเป็น Staff (Admin หรือ Super Admin) และไม่โดนแบน
+    function isStaff() {
+      return isAuthenticated() && 
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status != 'banned' &&
+             (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' || 
+              get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'super-admin');
+    }
+
+    // --- 📁 COLLECTIONS ---
+
+    match /leagues/{leagueId} {
+      allow read: if true;
+      allow write: if isMaster() || isStaff();
+    }
+    
+    match /teams/{teamId} {
+      allow read: if true;
+      allow write: if isMaster() || isStaff();
+    }
+
+    match /images/{imageId} {
+      allow read: if true;
+      allow write: if isMaster() || isStaff();
+    }
+
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isMaster());
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      allow update: if isAuthenticated() && (request.auth.uid == userId || isMaster());
+      allow delete: if isMaster();
+    }
+
+    // กฎครอบคลุมกรณีฉุกเฉิน (Master ทำได้หมด)
+    match /{document=**} {
+      allow read: if true;
+      allow write: if isMaster();
+    }
+  }
+}

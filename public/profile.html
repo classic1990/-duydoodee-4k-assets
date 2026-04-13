@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรไฟล์สมาชิก | DUYดูDEE</title>
+    <link rel="stylesheet" href="css/output.css">
+    <link rel="icon" type="image/png" href="assets/logo/logo.png">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .profile-card-glass {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .profile-ring {
+            position: relative;
+            padding: 4px;
+            background: linear-gradient(45deg, var(--clr-gold), var(--clr-crimson), var(--clr-gold));
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+        .stat-value {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+    </style>
+</head>
+<body class="royal-bg custom-scrollbar Thai-font overflow-x-hidden">
+    <!-- 🌌 Dynamic Mesh Background -->
+    <div class="mesh-container">
+        <div class="mesh-orb orb-1"></div>
+        <div class="mesh-orb orb-2"></div>
+        <div class="mesh-orb orb-3"></div>
+    </div>
+
+    <!-- 🏗️ Navigation -->
+    <nav class="fixed top-0 w-full z-[100] px-6 py-6 flex justify-between items-center transition-all duration-300" id="main-nav">
+        <a href="index.html" class="flex items-center gap-4 group">
+            <div class="logo-container-premium w-10 h-10">
+                <div class="logo-inner-box">
+                    <img src="assets/logo/logo.png" alt="โลโก้" class="w-6 h-6 brightness-125">
+                </div>
+            </div>
+            <span class="logo-text-premium text-xl">DUYดูDEE</span>
+        </a>
+        <button id="logout-btn" class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/40 hover:text-rose-500 transition-all group">
+            <span>ตัดการเชื่อมต่อ</span>
+            <i data-lucide="log-out" class="w-3 h-3 group-hover:translate-x-1 transition-transform"></i>
+        </button>
+    </nav>
+
+    <main class="pt-32 pb-20 px-6 max-w-6xl mx-auto relative z-10">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- 👤 Left Column: Profile Info -->
+            <div class="lg:col-span-4 space-y-8">
+                <section class="profile-card-glass rounded-[40px] p-10 text-center relative overflow-hidden group">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-500/50 to-transparent"></div>
+                    
+                    <div class="relative inline-block mb-6">
+                        <div class="profile-ring rounded-3xl rotate-3 group-hover:rotate-0 transition-transform duration-500">
+                            <img id="user-photo" src="https://ui-avatars.com/api/?name=User&background=1e293b&color=fff" class="w-32 h-32 rounded-[20px] object-cover -rotate-3 group-hover:rotate-0 transition-transform duration-500 relative z-10">
+                        </div>
+                        <div id="vip-badge-icon" class="hidden absolute -top-2 -right-2 bg-amber-500 text-black p-2 rounded-xl shadow-xl z-20 animate-bounce">
+                            <i data-lucide="crown" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 mb-8">
+                        <h1 id="user-name" class="text-2xl font-black text-white Thai-font">กำลังโหลด...</h1>
+                        <p id="user-email" class="text-white/30 text-[10px] font-bold uppercase tracking-widest">account.verify.pending</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white/[0.03] border border-white/5 rounded-2xl p-4 text-left">
+                            <p class="text-[8px] font-black uppercase tracking-widest text-white/20 mb-1">Membership</p>
+                            <p id="role-text" class="text-[10px] font-bold text-amber-500 Thai-font uppercase">Standard</p>
+                        </div>
+                        <div class="bg-white/[0.03] border border-white/5 rounded-2xl p-4 text-left">
+                            <p class="text-[8px] font-black uppercase tracking-widest text-white/20 mb-1">Status</p>
+                            <div class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <p class="text-[10px] font-bold text-emerald-500 uppercase">Active</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="profile-card-glass rounded-[30px] p-8 space-y-6">
+                    <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-white/30 border-b border-white/5 pb-4">Security Protocol</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+                                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-xs font-bold text-white/60 Thai-font">ยืนยันอีเมลแล้ว</span>
+                            </div>
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+                        </div>
+                        <div class="flex items-center justify-between opacity-50">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-white/20">
+                                    <i data-lucide="key" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-xs font-bold text-white/60 Thai-font">เปลี่ยนรหัสผ่าน</span>
+                            </div>
+                            <i data-lucide="lock" class="w-4 h-4 text-white/10"></i>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 🚀 Right Column: Dashboard & Features -->
+            <div class="lg:col-span-8 space-y-8">
+                
+                <!-- 📊 Activity Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="stat-card-premium group">
+                        <div class="absolute -right-4 -top-4 text-white/5 group-hover:text-amber-500/10 transition-colors">
+                            <i data-lucide="download" class="w-24 h-24"></i>
+                        </div>
+                        <p class="text-[10px] font-black uppercase tracking-widest text-white/30 mb-2">Total Downloads</p>
+                        <p class="text-4xl stat-value text-white">128<span class="text-amber-500 text-xl ml-1">+</span></p>
+                        <div class="mt-4 h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-amber-500 w-[65%] shadow-[0_0_10px_rgba(245,158,11,0.5)]"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card-premium group">
+                        <div class="absolute -right-4 -top-4 text-white/5 group-hover:text-cyan-500/10 transition-colors">
+                            <i data-lucide="image" class="w-24 h-24"></i>
+                        </div>
+                        <p class="text-[10px] font-black uppercase tracking-widest text-white/30 mb-2">Saved Assets</p>
+                        <p class="text-4xl stat-value text-white">42</p>
+                        <div class="mt-4 h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-cyan-500 w-[40%] shadow-[0_0_10px_rgba(6,182,212,0.5)]"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card-premium group">
+                        <div class="absolute -right-4 -top-4 text-white/5 group-hover:text-emerald-500/10 transition-colors">
+                            <i data-lucide="zap" class="w-24 h-24"></i>
+                        </div>
+                        <p class="text-[10px] font-black uppercase tracking-widest text-white/30 mb-2">Access Level</p>
+                        <p class="text-4xl stat-value text-white">P1<span class="text-emerald-500 text-xl ml-1">v2</span></p>
+                        <div class="mt-4 h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-500 w-[90%] shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 💎 VIP Section -->
+                <section id="vip-promo" class="profile-card-glass rounded-[40px] p-12 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 blur-[100px] rounded-full"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row items-center gap-10">
+                        <div class="w-32 h-32 bg-gradient-to-br from-amber-400 to-amber-600 rounded-[35px] flex items-center justify-center shadow-2xl shadow-amber-500/20 rotate-6 floating-asset">
+                            <i data-lucide="crown" class="w-16 h-16 text-black"></i>
+                        </div>
+                        <div class="flex-grow space-y-4 text-center md:text-left">
+                            <div class="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-[10px] font-black text-amber-500 uppercase tracking-widest mb-2">Exclusive Membership</div>
+                            <h2 class="text-3xl font-black text-white uppercase tracking-tight Thai-font leading-none">ปลดล็อกขีดจำกัด VIP AUTHORITY</h2>
+                            <p class="text-white/40 text-sm font-medium leading-relaxed Thai-font max-w-xl">เข้าถึงคลังข้อมูลระดับ 8K, ระบบดาวน์โหลดแบบ Batch และสิทธิพิเศษในการขอรับพรีเซ็ตระดับโปรที่ไม่มีใครเหมือน</p>
+                            <div class="pt-4">
+                                <button class="btn-azure !py-4 !px-10 opacity-50 cursor-not-allowed">
+                                    เร็วๆ นี้ - COMING SOON
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ⚙️ Admin Control Track -->
+                <section id="admin-track" class="hidden profile-card-glass !border-emerald-500/20 bg-emerald-500/[0.02] rounded-[40px] p-10 flex flex-col md:flex-row justify-between items-center gap-8 group">
+                    <div class="flex items-center gap-6">
+                        <div class="w-16 h-16 bg-emerald-500/10 rounded-3xl flex items-center justify-center border border-emerald-500/20 text-emerald-500 group-hover:scale-110 transition-transform">
+                            <i data-lucide="terminal" class="w-8 h-8"></i>
+                        </div>
+                        <div class="text-center md:text-left">
+                            <p class="text-[10px] font-black uppercase tracking-[0.4em] text-emerald-500/60 leading-none mb-3 Thai-font">Authorized System Access</p>
+                            <p class="text-2xl font-black text-white uppercase tracking-tight Thai-font">ควบคุมระบบหลังบ้าน</p>
+                        </div>
+                    </div>
+                    <a href="admin-manage.html" class="w-full md:w-auto px-10 py-5 bg-emerald-500 text-black rounded-2xl text-[12px] font-black uppercase tracking-widest hover:bg-emerald-400 transition-all shadow-2xl shadow-emerald-500/30 Thai-font text-center">
+                        เริ่มต้นการควบคุม
+                    </a>
+                </section>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script type="module">
+        import { auth, db, onAuthStateChanged, signOut, doc, getDoc } from './js/firebase-config.js';
+        import { trackEvent } from './js/amplitude-init.js';
+
+        const logoutBtn = document.getElementById('logout-btn');
+        const userName = document.getElementById('user-name');
+        const userEmail = document.getElementById('user-email');
+        const userPhoto = document.getElementById('user-photo');
+        const roleText = document.getElementById('role-text');
+        const vipBadgeIcon = document.getElementById('vip-badge-icon');
+        const vipPromo = document.getElementById('vip-promo');
+        const adminTrack = document.getElementById('admin-track');
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            userName.innerText = user.displayName || 'Anonymous User';
+            userEmail.innerText = user.email;
+            userPhoto.src = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || user.email)}&background=1e293b&color=fff&size=256`;
+
+            try {
+                const userRef = doc(db, 'users', user.uid);
+                const snap = await getDoc(userRef);
+                
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.role === 'vip') {
+                        roleText.innerText = 'VIP AUTHORITY';
+                        roleText.className = 'text-[10px] font-bold text-amber-500 Thai-font uppercase';
+                        vipBadgeIcon.classList.remove('hidden');
+                        vipPromo.classList.add('hidden');
+                    } else if (data.role === 'admin' || data.role === 'super-admin') {
+                        roleText.innerText = data.role === 'super-admin' ? 'ROOT ADMINISTRATOR' : 'SYSTEM OPERATOR';
+                        roleText.className = 'text-[10px] font-bold text-emerald-500 Thai-font uppercase';
+                    } else {
+                        roleText.innerText = 'STANDARD MEMBER';
+                    }
+                    
+                    if (user.email === 'duy.kan1234@gmail.com' || data.role === 'admin' || data.role === 'super-admin') {
+                        adminTrack.classList.remove('hidden');
+                    }
+                }
+            } catch (e) { console.error("Profile Logic Error:", e); }
+        });
+
+        logoutBtn.onclick = async () => {
+            if(confirm('คุณต้องการออกจากระบบใช่หรือไม่?')) {
+                // 📈 Amplitude: Logout Completed
+                trackEvent('Logout Completed', {
+                    'logout reason': 'User Initiated'
+                });
+                await signOut(auth);
+                window.location.href = 'index.html';
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+            
+            // Subtle scroll effect for nav
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('main-nav');
+                if (window.scrollY > 20) {
+                    nav.classList.add('backdrop-blur-xl', 'bg-black/40', 'border-white/10');
+                } else {
+                    nav.classList.remove('backdrop-blur-xl', 'bg-black/40', 'border-white/10');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

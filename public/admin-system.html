@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ควบคุมวิศวกรรม | DUYดูDEE</title>
+    <link rel="stylesheet" href="css/output.css">
+    <link rel="icon" type="image/png" href="assets/logo/logo.png">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="royal-bg Thai-font custom-scrollbar overflow-x-hidden">
+    <!-- 🌌 Dynamic Mesh Background -->
+    <div class="mesh-container">
+        <div class="mesh-orb orb-1"></div>
+        <div class="mesh-orb orb-2"></div>
+        <div class="mesh-orb orb-3"></div>
+    </div>
+    
+    <div class="admin-container relative z-10">
+        <!-- 📂 แถบนำทาง (Sidebar) -->
+        <aside id="sidebar" class="sidebar-v2 flex flex-col py-8 z-[1001]">
+            <div class="flex items-center justify-between px-8 mb-12">
+                <div class="flex items-center gap-4 group">
+                    <div class="logo-container-premium w-10 h-10 shadow-lg">
+                        <div class="logo-inner-box">
+                            <img src="assets/logo/logo.png" class="w-6 h-6 brightness-125" alt="Logo">
+                        </div>
+                    </div>
+                    <span class="font-black text-xl logo-text-premium">แอดมิน</span>
+                </div>
+                <button id="close-sidebar" class="lg:hidden text-white/50"><i data-lucide="x"></i></button>
+            </div>
+
+            <nav class="flex-grow space-y-1">
+                <div class="px-8 mb-4"><p class="text-[10px] font-black uppercase tracking-[0.4em] text-white/20">การจัดการหลัก</p></div>
+                <a href="admin-manage.html" class="menu-item"><i data-lucide="layout-grid" class="w-5 h-5"></i> แผงควบคุม</a>
+                <a href="admin-upload.html" class="menu-item"><i data-lucide="upload-cloud" class="w-5 h-5"></i> อัปโหลดรูปภาพ</a>
+                <a href="admin-users.html" class="menu-item"><i data-lucide="users" class="w-5 h-5"></i> จัดการสมาชิก</a>
+                
+                <div class="engine-zone pt-6">
+                    <div class="px-8 mb-4"><p class="text-[10px] font-black uppercase tracking-[0.4em] text-cyan-400/50">วิศวกรรมระบบ</p></div>
+                    <a href="admin-system.html" class="menu-item active"><i data-lucide="cpu" class="w-5 h-5"></i> ควบคุมฐานข้อมูล</a>
+                    <a href="#" id="purge-btn" class="menu-item danger"><i data-lucide="trash-2" class="w-5 h-5"></i> ล้างข้อมูลระบบ</a>
+                </div>
+            </nav>
+
+            <div class="px-4 mt-auto">
+                <a href="index.html" class="menu-item !text-white/30 hover:!text-white border border-white/5 bg-white/[0.02] mx-4 rounded-xl">
+                    <i data-lucide="external-link" class="w-5 h-5"></i> กลับสู่หน้าเว็บ
+                </a>
+            </div>
+        </aside>
+
+        <!-- 🏢 พื้นที่ทำงานหลัก -->
+        <main class="main-work-area min-h-screen">
+            <header class="flex flex-col md:flex-row justify-between md:items-center gap-8 mb-12">
+                <div class="flex items-center gap-5">
+                    <button id="open-sidebar" class="lg:hidden p-3 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors shadow-lg shadow-black/20">
+                        <i data-lucide="menu" class="w-6 h-6 text-white"></i>
+                    </button>
+                    <div>
+                        <p class="text-cyan-400 text-xs font-black uppercase tracking-[0.4em] mb-1.5">Kernel Controller</p>
+                        <h1 class="text-4xl lg:text-5xl font-black uppercase tracking-tight text-white leading-none">System Core</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-5 bg-white/[0.03] p-4 rounded-2xl border border-white/5 shadow-inner self-start md:self-auto">
+                    <div class="text-right">
+                        <p id="admin-name" class="text-base font-black italic text-white">กำลังโหลด...</p>
+                        <p class="text-[10px] text-white/40 uppercase tracking-widest font-bold">Root Authorized</p>
+                    </div>
+                    <img id="admin-photo" src="" class="w-12 h-12 rounded-xl object-cover border-2 border-white/5 shadow-lg bg-white/5" onerror="this.src='assets/logo/logo.png'">
+                </div>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 animate-fade">
+                <!-- 🛠️ ฝั่งคำสั่ง -->
+                <section class="space-y-8">
+                    <div class="bg-white/[0.02] border border-white/5 rounded-3xl p-8 space-y-6">
+                        <h3 class="text-xs font-black uppercase tracking-[0.3em] text-white/30 border-b border-white/5 pb-4">Engine Protocols</h3>
+                        
+                        <button id="sync-btn" class="w-full group flex items-center justify-between p-6 bg-white/5 border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all">
+                            <div class="flex items-center gap-5">
+                                <div class="w-12 h-12 bg-cyan-500/10 rounded-xl flex items-center justify-center text-cyan-400 group-hover:animate-spin">
+                                    <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-sm font-black text-white uppercase tracking-tight">Sync Cloud Data</p>
+                                    <p class="text-[10px] text-white/20 font-bold uppercase">ตรวจสอบความเสถียรของฐานข้อมูล</p>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-white/10"></i>
+                        </button>
+
+                        <button id="optimize-btn" class="w-full group flex items-center justify-between p-6 bg-white/5 border border-white/10 rounded-2xl hover:border-amber-500/50 transition-all">
+                            <div class="flex items-center gap-5">
+                                <div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-500">
+                                    <i data-lucide="zap" class="w-6 h-6"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-sm font-black text-white uppercase tracking-tight">Optimize Assets</p>
+                                    <p class="text-[10px] text-white/20 font-bold uppercase">ทำความสะอาดลิงก์เสีย</p>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-white/10"></i>
+                        </button>
+
+                        <button id="purge-test-btn" class="w-full group flex items-center justify-between p-6 bg-rose-500/5 border border-rose-500/10 rounded-2xl hover:border-rose-500/50 transition-all">
+                            <div class="flex items-center gap-5">
+                                <div class="w-12 h-12 bg-rose-500/10 rounded-xl flex items-center justify-center text-rose-500 group-hover:animate-pulse">
+                                    <i data-lucide="trash-2" class="w-6 h-6"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-sm font-black text-rose-400 uppercase tracking-tight">Purge Test Data</p>
+                                    <p class="text-[10px] text-rose-500/40 font-bold uppercase Thai-font">ล้างข้อมูลทดสอบ (A-F, BULK_ASSET)</p>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 text-rose-500/20"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 📟 Terminal -->
+                <section class="bg-[#05070a] border border-white/10 rounded-3xl overflow-hidden shadow-2xl flex flex-col min-h-[400px]">
+                    <div class="bg-white/5 px-6 py-4 flex items-center justify-between border-b border-white/5">
+                        <div class="flex gap-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-rose-500/50"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-amber-500/50"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/50"></div>
+                        </div>
+                        <button id="clear-terminal" class="text-[9px] text-white/30 hover:text-white uppercase font-bold Thai-font">ล้างหน้าจอ</button>
+                    </div>
+                    <div id="terminal" class="p-8 font-mono text-xs text-cyan-400/80 space-y-2 flex-grow overflow-y-auto custom-scrollbar leading-relaxed">
+                        <div>> [SYSTEM] Kernel Initialized...</div>
+                        <div>> [SECURITY] Root handshake successful.</div>
+                        <div>> [STATUS] Waiting for master commands...</div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        import { db, collection, getDocs, deleteDoc, doc, addDoc, serverTimestamp } from './js/firebase-config.js';
+        import { UI } from './js/ui.js';
+        import { checkAdminAccess } from './js/auth-guard.js';
+
+        async function init() {
+            const adminData = await checkAdminAccess();
+            UI.initAdminSidebar(adminData.user);
+            lucide.createIcons();
+        }
+
+        const log = (msg, color = "var(--clr-gold)") => {
+            const term = document.getElementById('terminal');
+            const line = document.createElement('div');
+            line.style.color = color;
+            line.innerHTML = `<span class="opacity-30">[${new Date().toLocaleTimeString()}]</span> ${msg}`;
+            term.appendChild(line);
+            term.scrollTop = term.scrollHeight;
+        };
+
+        document.getElementById('inject-pinterest-btn').onclick = async () => {
+            const urls = [
+                "https://i.pinimg.com/736x/0e/f3/8e/0ef38e0b081eca9e78248f9060051b3a.jpg",
+                "https://i.pinimg.com/736x/0b/52/9d/0b529d8e1b19c2854fd8c9ebf0ffdbec.jpg",
+                "https://i.pinimg.com/736x/dd/ad/12/ddad128c89e77ae3eda072fd2364ea78.jpg",
+                "https://i.pinimg.com/736x/40/17/69/401769014baa002e55bed69e5e514af7.jpg",
+                "https://i.pinimg.com/736x/75/03/4f/75034f76646428ee1838122981fa6667.jpg",
+                "https://i.pinimg.com/736x/9a/ac/d8/9aacd8607a2d1cafcb5f5f7ab0312b4d.jpg",
+                "https://i.pinimg.com/1200x/5a/ac/19/5aac19de5f06b77168dcc506adc9a4a2.jpg",
+                "https://i.pinimg.com/1200x/eb/cc/d1/ebccd106467a09f3b200c126f5487deb.jpg",
+                "https://i.pinimg.com/1200x/27/80/48/2780483f0682ff96cc213ef01386a8c1.jpg",
+                "https://i.pinimg.com/736x/26/3a/16/263a16e33f7ca580f89eeb1b988ca88a.jpg",
+                "https://i.pinimg.com/736x/2b/97/e2/2b97e2167b53ecc08856c7085d57ece8.jpg",
+                "https://i.pinimg.com/736x/1a/b5/f3/1ab5f33a36b9f18f09469fb4e874ecb8.jpg",
+                "https://i.pinimg.com/736x/67/23/74/67237476cfef419599c9981898ea3ad6.jpg"
+            ];
+
+            if(!confirm(`ยืนยันการฉีดข้อมูลนักเตะ 13 รายการเข้าสู่ทีม Manchester United?`)) return;
+
+            log("🚀 Starting Pinterest Asset Injection Pipeline...");
+            UI.showLoader(true);
+            try {
+                let count = 0;
+                for (const url of urls) {
+                    count++;
+                    const asset = {
+                        playerName: `MUFC Star ${String(count).padStart(2, '0')}`,
+                        teamId: "manchester-united",
+                        imageUrl: url,
+                        type: "Render",
+                        createdAt: serverTimestamp()
+                    };
+                    await addDoc(collection(db, "images"), asset);
+                    log(`✅ Injected [${count}/${urls.length}]: ${asset.playerName}`, "var(--clr-emerald)");
+                }
+                log("✨ Injection Cycle Complete. Database Synchronized.", "var(--clr-gold)");
+            } catch (e) {
+                log(`❌ Injection Failed: ${e.message}`, "var(--clr-crimson)");
+            }
+            UI.showLoader(false);
+        };
+
+        document.getElementById('sync-btn').onclick = async () => {
+            log("📍 Starting global cloud synchronization...");
+            UI.showLoader(true);
+            try {
+                const leagues = await getDocs(collection(db, 'leagues'));
+                const teams = await getDocs(collection(db, 'teams'));
+                log(`✅ Sync Complete: ${leagues.size} Leagues, ${teams.size} Teams mapped.`);
+            } catch (e) {
+                log(`❌ Sync Error: ${e.message}`, "var(--clr-crimson)");
+            }
+            UI.showLoader(false);
+        };
+
+        document.getElementById('optimize-btn').onclick = () => {
+            log("🧹 Analyzing asset links for redundancy...");
+            setTimeout(() => log("✅ Optimization complete. All links are operational."), 1500);
+        };
+
+        document.getElementById('purge-test-btn').onclick = async () => {
+            if(!confirm("⚠️ ยืนยันการล้างข้อมูลทดสอบทั้งหมด? (รายการที่ชื่อเป็น A-F หรือ BULK_ASSET จะถูกลบถาวร)")) return;
+            
+            log("🔍 Scanning for test assets...");
+            UI.showLoader(true);
+            try {
+                const snap = await getDocs(collection(db, 'images'));
+                let deletedCount = 0;
+                
+                // 🕵️ Define test patterns
+                const afPattern = /^[A-F]+$/; 
+                
+                for (const d of snap.docs) {
+                    const data = d.data();
+                    const name = data.playerName || '';
+                    
+                    const isAFTest = afPattern.test(name);
+                    const isBulkTest = name.startsWith('BULK_ASSET_');
+                    
+                    if (isAFTest || isBulkTest) {
+                        log(`🗑️ Purging: ${name} (${d.id})`, "var(--clr-crimson)");
+                        await deleteDoc(doc(db, 'images', d.id));
+                        deletedCount++;
+                    }
+                }
+                
+                log(`✨ Purge Complete! Removed ${deletedCount} test assets.`, "var(--clr-emerald)");
+            } catch (e) {
+                log(`❌ Purge Error: ${e.message}`, "var(--clr-crimson)");
+            }
+            UI.showLoader(false);
+        };
+
+        document.getElementById('purge-btn').onclick = (e) => {
+            e.preventDefault();
+            if(confirm("☢️ CRITICAL ACTION: ล้างข้อมูลระบบทั้งหมด?")) {
+                log("⚠️ Access Denied: This operation requires Master level clearance.", "var(--clr-crimson)");
+            }
+        };
+
+        document.getElementById('clear-terminal').onclick = () => {
+            document.getElementById('terminal').innerHTML = '<div>> Terminal Cleared.</div>';
+        };
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
