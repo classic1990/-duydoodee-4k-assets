@@ -7,6 +7,8 @@ build/
 .env
 .env.local
 .env.*.local
+service-account-key.json
+tools/service-account-key.json
 
 # Firebase
 .firebase/
@@ -33,3 +35,5 @@ coverage/
 .qodo/
 .windsurf/
 .gemini/
+.qodo/
+coverage/

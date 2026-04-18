@@ -1,212 +1,98 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เซกเตอร์ลีค | DUYดูDEE แหล่งรวมรูปนักเตะ 4K</title>
-    
-    <!-- 🚀 SEO Meta Tags -->
-    <meta name="description" content="ค้นหาภาพนักเตะตัดพื้นหลัง (PNG) และโลโก้สโมสรคุณภาพสูงระดับ 4K จากลีคดังทั่วโลก อัปเดตล่าสุด โหลดฟรี">
-    <meta name="keywords" content="รูปนักเตะทุกลีค, โลโก้สโมสรฟุตบอล, 4k football assets, ภาพพรีเมียร์ลีก png">
-    <meta name="author" content="DUYDOODEE Studio">
-    <meta name="robots" content="index, follow">
-    
+    <title>League Assets | DUYDOODEE SPORT</title>
     <link rel="stylesheet" href="css/output.css">
     <link rel="icon" type="image/png" href="assets/logo/logo.png">
     <script src="https://unpkg.com/lucide@latest"></script>
+</head>
 
-    <style>
-        :root { --brand-cyan: #22d3ee; --brand-bg: #050811; --card-bg: rgba(15, 23, 42, 0.5); --card-border: rgba(255,255,255,0.05); }
-        body { background-color: var(--brand-bg) !important; color: #f8fafc !important; }
-        .tactile-card { background: var(--card-bg) !important; border: 1px solid var(--card-border) !important; backdrop-filter: blur(20px) !important; transition: border-color 0.3s ease, background 0.3s ease !important; }
-        .tactile-card:hover { border-color: rgba(34, 211, 238, 0.4) !important; background: rgba(15, 23, 42, 0.8) !important; box-shadow: -4px 0 0 var(--brand-cyan) !important; } /* Flat Color Band Hover Instead of Bouncing */
-        .image-preview-box { background: rgba(0,0,0,0.4) !important; border: 1px solid rgba(255,255,255,0.05) !important; transition: border-color 0.3s ease !important; }
-        .group:hover .image-preview-box { border-color: var(--brand-cyan) !important; }
-        .hero-banner-v2 { background-image: linear-gradient(to right, rgba(5, 8, 17, 0.95) 0%, rgba(5, 8, 17, 0.3) 60%, transparent 100%), linear-gradient(to bottom, transparent 60%, rgba(5, 8, 17, 1) 100%), url("./assets/logo/ban.png") !important; background-size: cover !important; background-position: center 25% !important; background-attachment: fixed !important; }
-    </style></head>
-<body class="royal-bg custom-scrollbar Thai-font overflow-x-hidden">
+<body class="custom-scrollbar bg-brand-bg text-white Thai-font">
 
-    <!-- 🌌 Dynamic Mesh Background -->
-    <div class="mesh-container">
-        <div class="mesh-orb orb-1"></div>
-        <div class="mesh-orb orb-2"></div>
-        <div class="mesh-orb orb-3"></div>
-    </div>
-
-    <nav class="fixed top-0 w-full z-[100] px-8 py-6 transition-all duration-500" id="main-nav">
-        <a href="index.html" class="flex items-center gap-4 group">
-            <div class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:border-amber-500/50 transition-all">
-                <img src="assets/logo/logo.png" alt="โลโก้" class="w-6 h-6">
-            </div>
-            <span class="hidden md:block text-lg font-black uppercase text-white tracking-tighter">DUYดูDEE</span>
-        </a>
-        <div class="flex items-center gap-6">
-            <a href="index.html" class="text-[10px] font-bold uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors Thai-font">กลับสู่หน้าหลักระบบ</a>
-            <div class="h-4 w-px bg-white/10"></div>
+    <nav class="fixed top-0 w-full z-50 bg-[#02040a]/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="/index.html" class="flex items-center gap-3 group">
+                <div
+                    class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:border-brand-cyan/50 transition-all shadow-lg">
+                    <img src="/assets/logo/logo.png" class="w-6 h-6 brightness-125">
+                </div>
+                <span class="text-xl font-black uppercase tracking-tighter">DUY<span
+                        class="text-brand-cyan">DOODEE</span> SPORT</span>
+            </a>
             <div id="nav-auth-area"></div>
         </div>
     </nav>
 
-    <main class="relative z-10 pt-48 pb-32 px-8">
-        <div class="max-w-7xl mx-auto space-y-32">
-            <!-- 🎬 ส่วนหัว -->
-            <div id="league-header" class="text-center space-y-8 animate-fade"></div>
-
-            <!-- 🏟️ รายชื่อสโมสร -->
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-12" id="team-grid">
-                <!-- ข้อมูลจะถูกโหลดที่นี่ -->
+    <main class="pt-32 pb-20 px-6">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="flex flex-col md:flex-row items-center gap-10 p-12 tactile-card border-brand-cyan/10">
+                <div class="logo-container w-32 h-32 md:w-44 md:h-44 rounded-[40px]">
+                    <img id="league-logo" src="/assets/logo/logo.png" class="logo-img w-2/3 h-2/3 object-contain">
+                </div>
+                <div class="text-center md:text-left space-y-4">
+                    <h1 id="league-display-name" class="text-5xl md:text-7xl font-black tracking-tighter uppercase">
+                        LOADING...</h1>
+                    <p id="league-subtitle" class="text-white/30 text-xs font-bold uppercase tracking-[0.3em]">
+                        SYNCHRONIZING SECTOR DATA</p>
+                </div>
             </div>
+            <div id="teams-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 md:gap-8"></div>
         </div>
     </main>
 
-    <!-- 🏁 ฟุตเตอร์ระดับพรีเมียม (Master Footer) -->
-    <footer class="relative border-t border-white/5 pt-32 pb-12 bg-gradient-to-b from-transparent to-[#05070a] overflow-hidden mt-20">
-        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1000px] h-[300px] bg-cyan-500/5 blur-[120px] rounded-full pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto px-8 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
-                <div class="space-y-8">
-                    <div class="flex items-center gap-4 group cursor-pointer" onclick="window.location.href='index.html'">
-                        <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:border-cyan-500/50 transition-all">
-                            <img src="assets/logo/logo.png" alt="โลโก้" class="w-8 h-8 object-contain">
-                        </div>
-                        <span class="text-2xl font-black tracking-tighter uppercase text-white">DUYดูDEE</span>
-                    </div>
-                    <p class="text-slate-500 text-sm leading-relaxed Thai-font">คลังทรัพยากรกราฟิกฟุตบอลระดับ 4K ที่สมบูรณ์แบบที่สุด เพื่อยกระดับมาตรฐานงานออกแบบสื่อกีฬา</p>
-                </div>
-                <div class="space-y-8">
-                    <h4 class="text-white font-black uppercase tracking-widest text-xs Thai-font">เซกเตอร์ยอดนิยม</h4>
-                    <ul class="space-y-4 text-slate-500 text-sm Thai-font">
-                        <li><a href="league.html?id=premier-league" class="hover:text-cyan-400 transition-colors">พรีเมียร์ลีก</a></li>
-                        <li><a href="league.html?id=laliga" class="hover:text-cyan-400 transition-colors">ลาลีกา</a></li>
-                        <li><a href="league.html?id=serie-a" class="hover:text-cyan-400 transition-colors">เซเรียอา</a></li>
-                    </ul>
-                </div>
-                <div class="space-y-8">
-                    <h4 class="text-white font-black uppercase tracking-widest text-xs Thai-font">ทางลัดระบบ</h4>
-                    <ul class="space-y-4 text-slate-500 text-sm Thai-font">
-                        <li><a href="index.html" class="hover:text-cyan-400 transition-colors">หน้าแรก</a></li>
-                        <li><a href="profile.html" class="hover:text-cyan-400 transition-colors">โปรไฟล์สมาชิก</a></li>
-                        <li><a href="login.html" class="hover:text-cyan-400 transition-colors">สมัครสมาชิก</a></li>
-                    </ul>
-                </div>
-                <div class="space-y-8">
-                    <h4 class="text-white font-black uppercase tracking-widest text-xs Thai-font">ความปลอดภัย</h4>
-                    <div class="bg-white/[0.02] border border-white/5 p-6 rounded-2xl">
-                        <div class="flex items-center gap-3 text-emerald-500">
-                            <i data-lucide="shield-check" class="w-5 h-5"></i>
-                            <span class="text-[10px] font-black uppercase tracking-widest">Protected Domain</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-                <p class="text-[10px] font-medium text-slate-600 uppercase tracking-[0.2em]">© 2026 DUYDOODEE STUDIO. All Rights Reserved.</p>
-                <div class="flex items-center gap-2 text-emerald-500 text-[10px] font-black uppercase">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 "></span>
-                    SERVER: OPERATIONAL
-                </div>
-            </div>
-        </div>
-    </footer>
-
     <script type="module">
-        import { auth, db, onAuthStateChanged, collection, getDocs, query, where, doc, getDoc } from './js/firebase-config.js';
-        
-        const COLOR_CLASSES = ['color-gold', 'color-red', 'color-yellow', 'color-white', 'color-grey'];
+        import { auth, onAuthStateChanged } from './js/firebase-config.js?v=4.0.0';
+        import { fetchLeagueById, fetchTeams } from './js/api.js?v=4.0.0';
+        import { UI } from './js/ui.js?v=4.0.0';
 
-        async function loadLeague() {
-            const params = new URLSearchParams(window.location.search);
-            const id = params.get('id');
-            if (!id) return window.location.href = 'index.html';
+        const urlParams = new URLSearchParams(window.location.search);
+        const leagueId = urlParams.get('id');
 
-            const teamGrid = document.getElementById('team-grid');
-            const header = document.getElementById('league-header');
-
-            try {
-                const leagueRef = doc(db, 'leagues', id);
-                const leagueSnap = await getDoc(leagueRef);
-                if (leagueSnap.exists()) {
-                    const leagueData = leagueSnap.data();
-                    header.innerHTML = `
-                        <div class="space-y-4">
-                            <p class="text-[12px] font-black uppercase tracking-[0.8em] text-amber-500  Thai-font">กำลังเชื่อมต่อฐานข้อมูลเซกเตอร์</p>
-                            <h1 class="thai-title text-white !text-8xl md:!text-[12rem] tracking-tight">${leagueData.nameTh || leagueData.name}</h1>
-                            <div class="flex items-center justify-center gap-6 pt-4">
-                                <div class="h-px w-24 bg-gradient-to-l from-amber-500 to-transparent"></div>
-                                <span class="text-[10px] font-bold uppercase tracking-[0.4em] text-white/40 Thai-font">อาณาเขต: ${leagueData.country || 'นานาชาติ'}</span>
-                                <div class="h-px w-24 bg-gradient-to-r from-amber-500 to-transparent"></div>
-                            </div>
-                        </div>
-                    `;
-                }
-
-                const q = query(collection(db, 'teams'), where('leagueId', '==', id));
-                const snap = await getDocs(q);
-                teamGrid.innerHTML = '';
-                
-                let i = 0;
-                snap.forEach(doc => {
-                    const team = { id: doc.id, ...doc.data() };
-                    const teamLogo = team.logoUrl || team.imageUrl || 'assets/logo/logo.png';
-                    const initial = team.name.charAt(0);
-                    const teamColor = team.color || '#444';
-                    
-                    const card = document.createElement('a');
-                    card.href = `team.html?id=${team.id}`;
-                    card.className = `team-selection-card animate-fade`;
-                    card.setAttribute('data-initial', initial);
-                    card.style = `--team-color: ${teamColor}; animation-delay: ${i * 0.05}s;`;
-                    
-                    card.innerHTML = `
-                        <div class="team-logo-container">
-                            <img src="${teamLogo}" alt="${team.name}" onerror="this.src='assets/logo/logo.png'; this.style.opacity='0.2';">
-                        </div>
-                        <div class="relative z-10 text-center space-y-2">
-                            <h3 class="text-sm font-black uppercase text-white tracking-widest Thai-font">${team.nameTh || team.name}</h3>
-                            <p class="text-[9px] font-bold text-white/20 uppercase tracking-[0.3em]">${team.name}</p>
-                        </div>
-                    `;
-                    teamGrid.appendChild(card);
-                    i++;
-                });
-            } catch (e) { console.error(e); }
-        }
-        
         onAuthStateChanged(auth, (user) => {
-            const authArea = document.getElementById('nav-auth-area');
-            if (user) {
-                authArea.innerHTML = `<a href="profile.html" class="btn-azure !py-2 !px-6 !text-[10px] Thai-font">โปรไฟล์</a>`;
-            } else {
-                authArea.innerHTML = `<a href="login.html" class="btn-azure !py-2 !px-6 !text-[10px] Thai-font">เข้าสู่ระบบ</a>`;
-            }
+            const area = document.getElementById('nav-auth-area');
+            if (user) area.innerHTML = `<a href="/admin" class="badge-premium !px-6 !py-3 !text-[10px]">COMMAND HUB</a>`;
+            else area.innerHTML = `<a href="/login.html" class="badge-premium !px-6 !py-3 !text-[10px]">LOGIN</a>`;
         });
 
-        loadLeague();
-    </script>
+        async function loadLeague() {
+            if (!leagueId) return window.location.href = '/index.html';
+            
+            const league = await fetchLeagueById(leagueId);
+            if (league) {
+                document.getElementById('league-display-name').innerText = league.nameTh || league.name;
+                document.getElementById('league-logo').src = UI.getSafeUrl(league);
+            }
 
-    <!-- 🚨 Professional System Alert Modal -->
-    <div id="system-alert-modal" class="fixed inset-0 z-[500] hidden items-center justify-center p-6">
-        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-2xl"></div>
-        <div class="tactile-card relative w-full max-w-lg p-10 rounded-[40px] border-brand-cyan/20 bg-slate-900/40 text-center space-y-8 animate-in fade-in zoom-in duration-300">
-            <div class="relative w-24 h-24 mx-auto">
-                <div class="absolute inset-0 bg-brand-cyan/20 blur-3xl rounded-full animate-pulse"></div>
-                <div class="relative w-full h-full bg-slate-950 border border-brand-cyan/30 rounded-3xl flex items-center justify-center">
-                    <i data-lucide="refresh-cw" class="w-10 h-10 text-brand-cyan animate-spin-slow"></i>
-                </div>
-            </div>
-            <div class="space-y-3">
-                <h2 class="text-white font-black text-3xl uppercase tracking-tighter Thai-font">อยู่ระหว่างการฉีดข้อมูล</h2>
-                <p class="text-slate-400 text-sm Thai-font leading-relaxed">ระบบตรวจพบว่าทรัพยากร (Assets) ในส่วนนี้ยังไม่ถูกเชื่อมต่อ <br> โปรดกลับมาตรวจสอบอีกครั้งเมื่อสถานะเป็น <span class="text-brand-cyan font-bold">READY</span></p>
-            </div>
-            <div class="pt-4 flex flex-col gap-3">
-                <button onclick="history.back()" class="w-full py-4 bg-brand-cyan text-black rounded-2xl font-black text-xs uppercase tracking-widest hover:brightness-110 transition-all">ย้อนกลับสู่เซกเตอร์ก่อนหน้า</button>
-                <p class="text-[8px] text-slate-600 font-black uppercase tracking-[0.4em]">Protocol: 204_NO_CONTENT_FOUND</p>
-            </div>
-        </div>
-    </div>
-    <style>
-        .animate-spin-slow { animation: spin 3s linear infinite; }
-        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    </style>
-    </body>
+            const teams = await fetchTeams(leagueId);
+            const grid = document.getElementById('teams-grid');
+            
+            if (!teams || teams.length === 0) {
+                grid.innerHTML = '<div class="col-span-full py-20 text-center opacity-20 text-sm Thai-font uppercase tracking-widest">ไม่พบข้อมูลสโมสรในเซกเตอร์นี้</div>';
+                return;
+            }
+
+            grid.innerHTML = teams.map(t => {
+                // 🚀 ส่งทีมทั้งก้อน (t) เข้าไป เพื่อให้ระบบหาฟิลด์รูปที่ถูกต้องเอง
+                const logo = UI.getSafeUrl(t);
+                return `
+                <a href="/team.html?id=${t.id}" class="tactile-card p-8 flex flex-col items-center gap-6 group no-underline">
+                    <div class="logo-container w-24 h-24 rounded-3xl">
+                        <img src="${logo}" class="logo-img w-2/3 h-2/3 object-contain group-hover:scale-110 transition-transform duration-500" onerror="this.src='/assets/logo/logo.png'">
+                    </div>
+                    <p class="text-[11px] font-black uppercase tracking-widest text-white/60 group-hover:text-brand-cyan transition-colors text-center Thai-font">${t.nameTh || t.name}</p>
+                </a>
+            `;}).join('');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => { 
+            UI.initNavbar(); 
+            loadLeague(); 
+            if (window.lucide) lucide.createIcons(); 
+        });
+    </script>
+</body>
+
 </html>

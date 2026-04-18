@@ -1,63 +1,42 @@
-// 💠 Sportcut Premium - Advanced Auth Guard System
-import { auth, db, onAuthStateChanged, doc, getDoc } from './firebase-config.js';
-
-const SUPER_ADMIN_UID = "fpjTWGXIFCYZNWIubqhUGuSFvZk1";
+/**
+ * 🛡️ AUTH GUARD MASTER ENGINE (STABLE)
+ * จัดการสิทธิ์การเข้าถึงส่วนแอดมิน (ภาษาไทย 100%)
+ */
+import { auth, db, doc, getDoc, onAuthStateChanged } from './firebase-config.js';
+import { UI } from './ui.js';
 
 /**
- * Check Admin Access with Role Differentiation
- * @returns {Promise<{isSuper: boolean, isAdmin: boolean, user: object}>}
+ * 🕵️ ตรวจสอบสิทธิ์แอดมิน
  */
-export function checkAdminAccess() {
+export const checkAdminAccess = () => {
     return new Promise((resolve) => {
-        onAuthStateChanged(auth, async (user) => {
+        const unsubscribe = onAuthStateChanged(auth, async (user) => {
+            unsubscribe(); // ป้องกันการทำงานซ้ำ
+            
             if (!user) {
-                console.warn("🔐 Unauthenticated: Redirecting to login...");
-                window.location.href = 'login.html';
-                return;
+                window.location.href = '/login.html';
+                return resolve(null);
             }
 
             try {
-                // 🎯 บูชา UID หลัก: ถ้าเป็นรหัสนี้ ให้ผ่านทันทีในฐานะ Super Admin
-                if (user.uid === SUPER_ADMIN_UID) {
-                    resolve({ isSuper: true, isAdmin: true, user });
-                    return; 
+                // ดึงข้อมูลสิทธิ์จาก Firestore
+                const userSnap = await getDoc(doc(db, 'users', user.uid));
+                const userData = userSnap.exists() ? userSnap.data() : null;
+
+                if (userData && (userData.role === 'admin' || userData.role === 'super-admin')) {
+                    console.log("✅ Admin Access Granted");
+                    return resolve({ user, role: userData.role });
+                } else {
+                    console.error("❌ Access Denied");
+                    alert("คุณไม่มีสิทธิ์เข้าถึงส่วนนี้");
+                    window.location.href = '/index.html';
+                    return resolve(null);
                 }
-
-                // ตรวจสอบสิทธิ์จาก Firestore
-                const userRef = doc(db, 'users', user.uid);
-                const snap = await getDoc(userRef);
-                
-                if (!snap.exists()) {
-                    console.error("🚫 Access Denied: User profile not found.");
-                    window.location.href = 'index.html';
-                    return;
-                }
-
-                const data = snap.data();
-                const isAdmin = data.role === 'admin' || data.role === 'super-admin';
-
-                if (!isAdmin) {
-                    console.error("🚫 Access Denied: Insufficient permissions.");
-                    window.location.href = 'index.html';
-                    return;
-                }
-
-                if (data.status === 'banned') {
-                    alert("บัญชีของคุณถูกระงับการใช้งาน");
-                    window.location.href = 'index.html';
-                    return;
-                }
-
-                resolve({ 
-                    isSuper: data.role === 'super-admin' || user.uid === SUPER_ADMIN_UID, 
-                    isAdmin: true, 
-                    user 
-                });
-
-            } catch (e) {
-                console.error("Auth Guard Error:", e);
-                window.location.href = 'login.html';
+            } catch (error) {
+                console.error("Auth Guard Error:", error);
+                window.location.href = '/login.html';
+                return resolve(null);
             }
         });
     });
-}
+};

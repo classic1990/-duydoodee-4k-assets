@@ -1,4 +1,4 @@
-# 📑 Project Specification: DUYดูDEE (4K Football Assets Platform)
+# 📑 Project Specification: DUYVISION (4K Football Assets Platform)
 **Version:** 2.5.0 (Royal Sport Edition)
 **Tech Stack:** HTML5, Tailwind CSS, Vanilla JavaScript (ES6 Modules), Firebase v10+
 

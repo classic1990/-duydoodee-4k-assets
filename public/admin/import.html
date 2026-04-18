@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดตั้งฐานข้อมูล | DUYDOODEE</title>
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="icon" type="image/png" href="../assets/logo/logo.png">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="custom-scrollbar">
+    <div class="mesh-container">
+        <div class="mesh-orb orb-1"></div>
+        <div class="mesh-orb orb-2"></div>
+    </div>
+    
+    <!-- 📱 Mobile Nav -->
+    <div class="lg:hidden fixed top-0 w-full z-[100] bg-black/80 backdrop-blur-xl border-b border-white/5 p-4 flex justify-between items-center">
+        <span class="font-black text-white uppercase tracking-tighter">DDS <span class="text-brand-cyan">ADMIN</span></span>
+        <button id="sidebar-toggle" class="p-2 bg-white/5 rounded-lg border border-white/10">
+            <i data-lucide="menu" class="text-brand-cyan"></i>
+        </button>
+    </div>
+
+    <div class="admin-layout">
+        <aside id="sidebar" class="sidebar-v2">
+            <div class="p-8 space-y-10 flex flex-col h-full">
+                <a href="../index.html" class="flex items-center gap-4 group no-underline">
+                    <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:border-brand-cyan transition-all">
+                        <img src="../assets/logo/logo.png" class="w-7 h-7" alt="โลโก้">
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black text-brand-cyan uppercase tracking-widest m-0 leading-none">DUYDOODEE</p>
+                        <p class="text-sm font-black text-white uppercase tracking-tighter m-0">ศูนย์บัญชาการ</p>
+                    </div>
+                </a>
+                <nav class="flex-grow space-y-1">
+                    <a href="/admin/manage.html" class="menu-item"><i data-lucide="layout-grid"></i> แดชบอร์ด</a>
+                    <a href="/admin/upload.html" class="menu-item"><i data-lucide="plus-circle"></i> เพิ่มข้อมูล</a>
+                    <a href="/admin/cleanup.html" class="menu-item"><i data-lucide="trash-2"></i> ล้างข้อมูล</a>
+                    <a href="/admin/users.html" class="menu-item"><i data-lucide="users"></i> จัดการสิทธิ์</a>
+                    <a href="/admin/system.html" class="menu-item"><i data-lucide="settings"></i> วิศวกรรมระบบ</a>
+                </nav>
+                <div class="pt-6 border-t border-white/5">
+                    <div class="flex items-center gap-3 mb-6 px-4">
+                        <img id="admin-photo" src="../assets/logo/logo.png" class="w-8 h-8 rounded-full border border-white/20">
+                        <div class="overflow-hidden">
+                            <p id="admin-name" class="text-xs font-bold text-white truncate">ผู้ดูแลระบบ</p>
+                            <p class="text-[8px] text-gray-500 uppercase tracking-widest">Master Access</p>
+                        </div>
+                    </div>
+                    <a href="../index.html" class="menu-item !text-rose-400 !m-0"><i data-lucide="log-out"></i> ออกจากระบบ</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-work-area">
+            <header class="mb-12">
+                <p class="text-[10px] font-black text-brand-cyan uppercase tracking-[0.4em] mb-2">Master Data Injection</p>
+                <h1 class="text-5xl lg:text-6xl font-black tracking-tighter uppercase leading-none">ติดตั้ง<br><span class="text-brand-cyan">ฐานข้อมูลหลัก</span></h1>
+            </header>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="glass-card p-10 space-y-6 border-rose-500/10 text-center">
+                    <div class="w-16 h-16 bg-rose-500/10 rounded-2xl flex items-center justify-center mx-auto text-rose-500 mb-4">
+                        <i data-lucide="trash-2" class="w-8 h-8"></i>
+                    </div>
+                    <h2 class="text-2xl font-black uppercase text-rose-500">ล้างระบบทั้งหมด</h2>
+                    <p class="text-sm text-white/40 leading-relaxed uppercase tracking-widest">ลบข้อมูลทุกลีก ทุกทีม ทุกรูปภาพ เพื่อเริ่มใหม่จากศูนย์</p>
+                    <button id="purge-btn" class="w-full py-5 bg-rose-600 text-white font-black rounded-2xl uppercase text-[12px] tracking-[0.2em] shadow-premium hover:scale-105 transition-all">เริ่มการล้างข้อมูล (PURGE)</button>
+                </div>
+                
+                <div class="glass-card p-10 space-y-6 border-brand-cyan/10 text-center">
+                    <div class="w-16 h-16 bg-brand-cyan/10 rounded-2xl flex items-center justify-center mx-auto text-brand-cyan mb-4">
+                        <i data-lucide="globe" class="w-8 h-8"></i>
+                    </div>
+                    <h2 class="text-2xl font-black uppercase text-brand-cyan">ติดตั้งข้อมูลหลัก</h2>
+                    <p class="text-sm text-white/40 leading-relaxed uppercase tracking-widest">นำเข้า 5 ลีกยุโรป และฐานข้อมูลทีมชุดสมบูรณ์</p>
+                    <button id="import-btn" class="btn-premium w-full !py-5 !text-[12px] !tracking-[0.2em]">เริ่มการติดตั้ง (INSTALL)</button>
+                </div>
+            </div>
+
+            <div class="glass-card !p-0">
+                <div class="p-8 border-b border-white/5 bg-white/[0.02] flex justify-between items-center">
+                    <div class="space-y-1">
+                        <h3 class="text-lg font-black uppercase tracking-tight">บันทึกการนำเข้าข้อมูล</h3>
+                        <p class="text-white/20 text-[9px] font-bold uppercase tracking-widest">Transmission Log</p>
+                    </div>
+                </div>
+                <div id="debug-log" class="p-8 h-64 overflow-y-auto font-mono text-[11px] space-y-2 custom-scrollbar bg-black/40 text-emerald-500/80">
+                    <div>> Ready for deployment...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        import { db, collection, getDocs, deleteDoc, doc } from '../js/firebase-config.js';
+        import { UI } from '../js/ui.js';
+        import { checkAdminAccess } from '../js/auth-guard.js';
+
+        async function init() {
+            const authData = await checkAdminAccess();
+            if (!authData) return;
+            UI.initAdminSidebar(authData.user);
+            
+            document.getElementById('purge-btn').onclick = window.totalPurge;
+            document.getElementById('import-btn').onclick = () => window.location.href = '/admin/system.html';
+            
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        window.totalPurge = async () => {
+            if (!confirm("🚨 ยืนยันการลบข้อมูลทิ้งทั้งหมด? การกระทำนี้ไม่สามารถย้อนคืนได้")) return;
+            
+            UI.showLoader(true);
+            const log = (msg) => {
+                const el = document.getElementById('debug-log');
+                const div = document.createElement('div');
+                div.innerText = `> ${msg}`;
+                el.appendChild(div);
+                el.scrollTop = el.scrollHeight;
+            };
+
+            try {
+                const collections = ['leagues', 'teams', 'images'];
+                for (const col of collections) {
+                    log(`กำลังล้างคอลเลกชัน: ${col}...`);
+                    const snap = await getDocs(collection(db, col));
+                    for (const d of snap.docs) {
+                        await deleteDoc(doc(db, col, d.id));
+                    }
+                    log(`ล้าง ${col} สำเร็จ (${snap.size} รายการ)`);
+                }
+                UI.toast("ล้างระบบเรียบร้อยแล้ว");
+                setTimeout(() => location.reload(), 2000);
+            } catch (e) {
+                log(`ERROR: ${e.message}`);
+                UI.toast("เกิดข้อผิดพลาด", "error");
+            } finally {
+                UI.showLoader(false);
+            }
+        };
+
+        init();
+    </script>
+</body>
+</html>

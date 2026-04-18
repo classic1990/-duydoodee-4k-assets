@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วิศวกรรมระบบ | DUYDOODEE</title>
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="icon" type="image/png" href="../assets/logo/logo.png">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="custom-scrollbar">
+    <div class="mesh-container">
+        <div class="mesh-orb orb-1"></div>
+        <div class="mesh-orb orb-2"></div>
+    </div>
+    
+    <!-- 📱 Mobile Nav -->
+    <div class="lg:hidden fixed top-0 w-full z-[100] bg-black/80 backdrop-blur-xl border-b border-white/5 p-4 flex justify-between items-center">
+        <span class="font-black text-white">DDS ADMIN</span>
+        <button id="sidebar-toggle" class="p-2 bg-white/5 rounded-lg border border-white/10">
+            <i data-lucide="menu" class="text-brand-cyan"></i>
+        </button>
+    </div>
+
+    <div class="admin-layout">
+        <aside id="sidebar" class="sidebar-v2">
+            <div class="p-8 space-y-10 flex flex-col h-full">
+                <a href="../index.html" class="flex items-center gap-4 group no-underline">
+                    <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:border-brand-cyan transition-all">
+                        <img src="../assets/logo/logo.png" class="w-7 h-7" alt="โลโก้">
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black text-brand-cyan uppercase tracking-widest m-0 leading-none">DUYDOODEE</p>
+                        <p class="text-sm font-black text-white uppercase tracking-tighter m-0">ศูนย์บัญชาการ</p>
+                    </div>
+                </a>
+                <nav class="flex-grow space-y-1">
+                    <a href="/admin/manage.html" class="menu-item"><i data-lucide="layout-grid"></i> แดชบอร์ด</a>
+                    <a href="/admin/upload.html" class="menu-item"><i data-lucide="plus-circle"></i> เพิ่มข้อมูล</a>
+                    <a href="/admin/cleanup.html" class="menu-item"><i data-lucide="trash-2"></i> ล้างข้อมูล</a>
+                    <a href="/admin/users.html" class="menu-item"><i data-lucide="users"></i> จัดการสิทธิ์</a>
+                    <a href="/admin/system.html" class="menu-item active"><i data-lucide="settings"></i> วิศวกรรมระบบ</a>
+                </nav>
+                <div class="pt-6 border-t border-white/5">
+                    <div class="flex items-center gap-3 mb-6 px-4">
+                        <img id="admin-photo" src="../assets/logo/logo.png" class="w-8 h-8 rounded-full border border-white/20">
+                        <div class="overflow-hidden">
+                            <p id="admin-name" class="text-xs font-bold text-white truncate">ผู้ดูแลระบบ</p>
+                            <p class="text-[8px] text-gray-500 uppercase tracking-widest">Master Access</p>
+                        </div>
+                    </div>
+                    <a href="../index.html" class="menu-item !text-rose-400 !m-0"><i data-lucide="log-out"></i> ออกจากระบบ</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-work-area">
+            <header class="mb-12">
+                <p class="text-[10px] font-black text-brand-cyan uppercase tracking-[0.4em] mb-2">System Engineering</p>
+                <h1 class="text-5xl lg:text-6xl font-black tracking-tighter uppercase leading-none">ศูนย์กลาง<br><span class="text-brand-cyan">วิศวกรรมระบบ</span></h1>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- Sync Engine -->
+                <div class="glass-card p-10 space-y-6 border-brand-cyan/10">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="p-3 bg-brand-cyan/10 rounded-2xl text-brand-cyan"><i data-lucide="refresh-cw" class="w-8 h-8"></i></div>
+                        <div>
+                            <h3 class="text-xl font-black uppercase">ระบบซิงโครไนซ์</h3>
+                            <p class="text-white/20 text-[10px] font-bold uppercase tracking-widest">Sync Engine</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-white/40 leading-relaxed">บังคับการอัปเดตดัชนีและล้างแคชระบบจัดเก็บข้อมูลในเครือข่าย Firebase Cloud Firestore เพื่อให้ข้อมูลแสดงผลได้แม่นยำที่สุด</p>
+                    <button id="master-sync-btn" class="btn-premium w-full !py-5">เริ่มการซิงค์หลัก (Master Sync)</button>
+                </div>
+
+                <!-- Recovery -->
+                <div class="glass-card p-10 space-y-6 border-rose-500/10">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="p-3 bg-rose-500/10 rounded-2xl text-rose-500"><i data-lucide="shield-alert" class="w-8 h-8"></i></div>
+                        <div>
+                            <h3 class="text-xl font-black uppercase">ระบบกู้คืนข้อมูล</h3>
+                            <p class="text-white/20 text-[10px] font-bold uppercase tracking-widest">Recovery Protocol</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-white/40 leading-relaxed">ตรวจสอบความสมบูรณ์และกู้คืนโครงสร้างข้อมูลพื้นฐานในกรณีที่เกิดเหตุขัดข้องหรือข้อมูลสูญหาย (กรุณาใช้ความระมัดระวัง)</p>
+                    <button id="run-protocol-btn" class="btn-premium w-full !py-5 !bg-none !bg-rose-500 !text-white border-none">เริ่มกระบวนการกู้คืน (Run Protocol)</button>
+                </div>
+            </div>
+
+            <!-- Event Log -->
+            <div class="glass-card !p-0">
+                <div class="p-8 border-b border-white/5 bg-white/[0.02] flex justify-between items-center">
+                    <div class="space-y-1">
+                        <h3 class="text-lg font-black uppercase tracking-tight">บันทึกเหตุการณ์ของระบบ</h3>
+                        <p class="text-white/20 text-[9px] font-bold uppercase tracking-widest">Kernel Events Log</p>
+                    </div>
+                    <button id="clear-log-btn" class="text-[10px] font-black uppercase text-white/20 hover:text-white transition-colors">ล้างบันทึก</button>
+                </div>
+                <div id="system-log" class="p-8 h-80 overflow-y-auto font-mono text-[11px] space-y-2 custom-scrollbar bg-black/40">
+                    <div class="text-emerald-500 opacity-60">[08:00:01] Initializing DUYDOODEE Core Architecture...</div>
+                    <div class="text-emerald-500 opacity-60">[08:00:02] Firebase Cloud connection stable.</div>
+                    <div class="text-brand-cyan">[08:00:05] Security shields active. Ready for commands.</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../js/admin-system.js"></script>
+</body>
+</html>

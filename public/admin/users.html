@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จัดการสิทธิ์ | DUYDOODEE</title>
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="icon" type="image/png" href="../assets/logo/logo.png">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="custom-scrollbar">
+    <div class="mesh-container">
+        <div class="mesh-orb orb-1"></div>
+        <div class="mesh-orb orb-2"></div>
+    </div>
+    
+    <!-- 📱 Mobile Nav -->
+    <div class="lg:hidden fixed top-0 w-full z-[100] bg-black/80 backdrop-blur-xl border-b border-white/5 p-4 flex justify-between items-center">
+        <span class="font-black text-white">DDS ADMIN</span>
+        <button id="sidebar-toggle" class="p-2 bg-white/5 rounded-lg border border-white/10">
+            <i data-lucide="menu" class="text-brand-cyan"></i>
+        </button>
+    </div>
+
+    <div class="admin-layout">
+        <aside id="sidebar" class="sidebar-v2">
+            <div class="p-8 space-y-8 flex flex-col h-full">
+                <a href="../index.html" class="flex items-center gap-3 no-underline group">
+                    <div class="w-10 h-10 p-2 bg-brand-cyan/10 rounded-xl border border-brand-cyan/20 group-hover:scale-110 transition-transform">
+                        <img src="../assets/logo/logo.png" class="w-full h-full object-contain">
+                    </div>
+                    <span class="font-black text-white text-xl tracking-tighter">DDS <span class="text-brand-cyan">ADMIN</span></span>
+                </a>
+                <nav class="flex-grow space-y-1">
+                    <a href="/admin/manage.html" class="menu-item"><i data-lucide="layout-grid"></i> แดชบอร์ด</a>
+                    <a href="/admin/upload.html" class="menu-item"><i data-lucide="plus-circle"></i> เพิ่มข้อมูล</a>
+                    <a href="/admin/cleanup.html" class="menu-item"><i data-lucide="trash-2"></i> ล้างข้อมูล</a>
+                    <a href="/admin/users.html" class="menu-item active"><i data-lucide="users"></i> จัดการสิทธิ์</a>
+                    <a href="/admin/system.html" class="menu-item"><i data-lucide="settings"></i> วิศวกรรมระบบ</a>
+                </nav>
+                <div class="pt-6 border-t border-white/5">
+                    <div class="flex items-center gap-3 mb-6 px-4">
+                        <img id="admin-photo" src="../assets/logo/logo.png" class="w-8 h-8 rounded-full border border-white/20">
+                        <div class="overflow-hidden">
+                            <p id="admin-name" class="text-xs font-bold text-white truncate">ผู้ดูแลระบบ</p>
+                            <p class="text-[8px] text-gray-500 uppercase tracking-widest">Master Access</p>
+                        </div>
+                    </div>
+                    <a href="../index.html" class="menu-item !text-rose-400 !m-0"><i data-lucide="log-out"></i> ออกจากระบบ</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-work-area">
+            <header class="mb-12">
+                <p class="text-[10px] font-black text-brand-cyan uppercase tracking-[0.4em] mb-2">Authority Management</p>
+                <h1 class="text-5xl lg:text-6xl font-black tracking-tighter uppercase">จัดการ<span class="text-brand-cyan">สิทธิ์ผู้ใช้</span></h1>
+            </header>
+            
+            <div class="glass-card !p-0 overflow-hidden">
+                <div class="p-8 border-b border-white/5 bg-white/[0.02] flex flex-col md:flex-row gap-6">
+                    <div class="relative flex-grow">
+                        <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30"></i>
+                        <input type="text" id="user-search" placeholder="ค้นหาผู้ใช้ด้วยอีเมล..." 
+                            class="w-full bg-black/40 border border-white/5 rounded-2xl pl-12 pr-6 py-4 text-white focus:border-brand-cyan outline-none transition-all placeholder:text-white/20">
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left admin-table">
+                        <thead>
+                            <tr class="text-[10px] font-black text-white/30 uppercase tracking-widest border-b border-white/5">
+                                <th class="p-8">ข้อมูลผู้ใช้</th>
+                                <th class="p-8">บทบาท</th>
+                                <th class="p-8 text-right">ดำเนินการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body"></tbody>
+                    </table>
+                </div>
+                <div id="table-loader" class="p-32 text-center">
+                    <div class="w-12 h-12 border-4 border-brand-cyan/10 border-t-brand-cyan rounded-full animate-spin mx-auto mb-4"></div>
+                    <p class="text-[10px] font-bold text-white/20 uppercase tracking-[0.3em]">กำลังโหลดข้อมูลผู้ใช้...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Role Edit Modal -->
+    <div id="role-modal" class="fixed inset-0 z-[200] flex items-center justify-center p-6 bg-black/95 backdrop-blur-xl hidden">
+        <div class="glass-card w-full max-w-sm p-10 space-y-8 border-brand-cyan/20">
+            <header class="text-center">
+                <p class="text-[10px] font-black text-brand-cyan uppercase tracking-[0.4em] mb-2">Authority Editor</p>
+                <h2 class="text-3xl font-black tracking-tighter uppercase">ปรับระดับ<span class="text-brand-cyan">สิทธิ์</span></h2>
+            </header>
+            
+            <input type="hidden" id="target-user-id">
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <label class="text-[10px] font-bold text-white/30 uppercase tracking-widest ml-1">เลือกระดับสิทธิ์</label>
+                    <select id="role-select" class="w-full bg-black/60 border border-white/5 rounded-2xl p-5 text-white outline-none focus:border-brand-cyan transition-all uppercase font-bold text-xs">
+                        <option value="user">ผู้ใช้ทั่วไป (STANDARD USER)</option>
+                        <option value="vip">สมาชิก VIP (VIP AUTHORITY)</option>
+                        <option value="admin">ผู้ดูแลระบบ (ADMINISTRATOR)</option>
+                    </select>
+                </div>
+                <div class="flex gap-4 pt-2">
+                    <button onclick="window.closeModal('role-modal')" class="flex-grow py-5 bg-white/5 hover:bg-white/10 rounded-2xl font-bold uppercase text-[12px] tracking-widest transition-all">ยกเลิก</button>
+                    <button id="save-role-btn" class="flex-grow py-5 bg-brand-cyan text-black rounded-2xl font-bold uppercase text-[12px] tracking-widest shadow-premium hover:scale-105 transition-all">ยืนยัน</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/admin-users.js"></script>
+</body>
+</html>

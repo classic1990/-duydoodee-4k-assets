@@ -1,336 +1,107 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ทรัพยากรทีม | DUYดูDEE 4K Football Assets</title>
-    
-    <!-- 🚀 SEO Meta Tags -->
-    <meta name="description" id="meta-desc" content="ดาวน์โหลดรูปนักเตะตัดฉากหลัง (Render) และโลโก้สโมสรแบบไม่มีพื้นหลัง ความละเอียดสูงสำหรับกราฟิกและสื่อกีฬา">
-    <meta name="keywords" content="รูปนักเตะตัดฉากหลัง, ดาวน์โหลดรูปนักเตะ png, ไฟล์กราฟิกสโมสรฟุตบอล, 4k renders">
-    <meta name="author" content="DUYDOODEE Studio">
-    <meta name="robots" content="index, follow">
-
-    <!-- 🌐 Open Graph (Social Media) -->
-    <meta property="og:title" id="og-title" content="DUYดูDEE | คลังรูปนักเตะ 4K">
-    <meta property="og:description" id="og-desc" content="ดาวน์โหลดไฟล์กราฟิกฟุตบอลคุณภาพสูงสุด">
-    <meta property="og:image" id="og-img" content="assets/logo/ban.png">
-    <meta property="og:type" content="website">
-    
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Assets | DUYDOODEE SPORT</title>
     <link rel="stylesheet" href="css/output.css">
     <link rel="icon" type="image/png" href="assets/logo/logo.png">
     <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="custom-scrollbar bg-black text-white Thai-font">
 
-    <style>
-        :root { --brand-cyan: #22d3ee; --brand-bg: #050811; --card-bg: rgba(15, 23, 42, 0.5); --card-border: rgba(255,255,255,0.05); }
-        body { background-color: var(--brand-bg) !important; color: #f8fafc !important; }
-        .tactile-card { background: var(--card-bg) !important; border: 1px solid var(--card-border) !important; backdrop-filter: blur(20px) !important; transition: border-color 0.3s ease, background 0.3s ease !important; }
-        .tactile-card:hover { border-color: rgba(34, 211, 238, 0.4) !important; background: rgba(15, 23, 42, 0.8) !important; box-shadow: -4px 0 0 var(--brand-cyan) !important; } /* Flat Color Band Hover Instead of Bouncing */
-        .image-preview-box { background: rgba(0,0,0,0.4) !important; border: 1px solid rgba(255,255,255,0.05) !important; transition: border-color 0.3s ease !important; }
-        .group:hover .image-preview-box { border-color: var(--brand-cyan) !important; }
-        .hero-banner-v2 { background-image: linear-gradient(to right, rgba(5, 8, 17, 0.95) 0%, rgba(5, 8, 17, 0.3) 60%, transparent 100%), linear-gradient(to bottom, transparent 60%, rgba(5, 8, 17, 1) 100%), url("./assets/logo/ban.png") !important; background-size: cover !important; background-position: center 25% !important; background-attachment: fixed !important; }
-    </style></head>
-<body class="royal-bg custom-scrollbar Thai-font overflow-x-hidden">
-    <!-- 🌌 Dynamic Mesh Background -->
-    <div class="mesh-container">
-        <div class="mesh-orb orb-1"></div>
-        <div class="mesh-orb orb-2"></div>
-        <div class="mesh-orb orb-3"></div>
-    </div>
-
-    <nav class="fixed top-0 w-full z-[100] px-8 py-6 transition-all duration-500" id="main-nav">
-
-        <div class="flex items-center gap-6">
-            <button onclick="history.back()" class="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-white/50 hover:text-cyan-400 transition-all group">
-                <i data-lucide="chevron-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i>
-                ย้อนกลับ
-            </button>
-            <div class="h-4 w-px bg-white/10"></div>
-            <a href="index.html" class="flex items-center gap-4 group">
-                <img src="assets/logo/logo.png" alt="โลโก้" class="w-6 h-6">
-                <span class="hidden md:block text-lg font-black uppercase text-white tracking-tighter">DUYดูDEE</span>
+    <nav class="fixed top-0 w-full z-50 bg-black/60 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="/index.html" class="flex items-center gap-3 group no-underline">
+                <img src="/assets/logo/logo.png" class="w-8 h-8">
+                <span class="text-xl font-black uppercase tracking-tighter text-white">DUY<span class="text-brand-cyan">DOODEE</span></span>
             </a>
+            <div id="nav-auth-area"></div>
         </div>
-        <div id="nav-auth-area"></div>
     </nav>
 
-    <main class="relative z-10 pt-48 pb-32 px-8">
-        <div class="max-w-7xl mx-auto space-y-24">
-            <!-- 🎬 ส่วนหัวของทีม -->
-            <div id="team-header" class="text-center space-y-8 animate-fade"></div>
+    <header id="team-header" class="pt-40 pb-10 px-6 text-center"></header>
 
-            <!-- 🖼️ ตารางแสดงรูปภาพ -->
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-10" id="image-grid">
-                <!-- ข้อมูลจะถูกโหลดที่นี่ -->
-            </div>
-        </div>
+    <main class="max-w-7xl mx-auto px-6 pb-32">
+        <div id="assets-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"></div>
     </main>
 
-    <!-- 🏁 ฟุตเตอร์ระดับพรีเมียม (Master Footer) -->
-    <footer class="relative border-t border-white/5 pt-32 pb-12 bg-gradient-to-b from-transparent to-[#05070a] overflow-hidden mt-20">
-        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1000px] h-[300px] bg-cyan-500/5 blur-[120px] rounded-full pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto px-8 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
-                <div class="space-y-8">
-                    <div class="flex items-center gap-4 group cursor-pointer" onclick="window.location.href='index.html'">
-                        <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:border-cyan-500/50 transition-all">
-                            <img src="assets/logo/logo.png" alt="โลโก้" class="w-8 h-8 object-contain">
-                        </div>
-                        <span class="text-2xl font-black tracking-tighter uppercase text-white">DUYดูDEE</span>
-                    </div>
-                    <p class="text-slate-500 text-sm leading-relaxed Thai-font">คลังทรัพยากรกราฟิกฟุตบอลระดับ 4K ที่สมบูรณ์แบบที่สุด เพื่อยกระดับมาตรฐานงานออกแบบสื่อกีฬา</p>
-                </div>
-                <div class="space-y-8">
-                    <h4 class="text-white font-black uppercase tracking-widest text-xs Thai-font">เซกเตอร์ยอดนิยม</h4>
-                    <ul class="space-y-4 text-slate-500 text-sm Thai-font">
-                        <li><a href="league.html?id=premier-league" class="hover:text-cyan-400 transition-colors">พรีเมียร์ลีก</a></li>
-                        <li><a href="league.html?id=laliga" class="hover:text-cyan-400 transition-colors">ลาลีกา</a></li>
-                        <li><a href="league.html?id=serie-a" class="hover:text-cyan-400 transition-colors">เซเรียอา</a></li>
-                    </ul>
-                </div>
-                <div class="space-y-8">
-                    <h4 class="text-white font-black uppercase tracking-widest text-xs Thai-font">ทางลัดระบบ</h4>
-                    <ul class="space-y-4 text-slate-500 text-sm Thai-font">
-                        <li><a href="index.html" class="hover:text-cyan-400 transition-colors">หน้าแรก</a></li>
-                        <li><a href="profile.html" class="hover:text-cyan-400 transition-colors">โปรไฟล์สมาชิก</a></li>
-                        <li><a href="login.html" class="hover:text-cyan-400 transition-colors">สมัครสมาชิก</a></li>
-                    </ul>
-                </div>
-                <div class="space-y-8">
-                    <h4 class="text-white font-black uppercase tracking-widest text-xs Thai-font">ความปลอดภัย</h4>
-                    <div class="bg-white/[0.02] border border-white/5 p-6 rounded-2xl">
-                        <div class="flex items-center gap-3 text-emerald-500">
-                            <i data-lucide="shield-check" class="w-5 h-5"></i>
-                            <span class="text-[10px] font-black uppercase tracking-widest">Protected Domain</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-                <p class="text-[10px] font-medium text-slate-600 uppercase tracking-[0.2em]">© 2026 DUYDOODEE STUDIO. All Rights Reserved.</p>
-                <div class="flex items-center gap-2 text-emerald-500 text-[10px] font-black uppercase">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 "></span>
-                    SERVER: OPERATIONAL
-                </div>
-            </div>
-        </div>
-    </footer>
-
     <script type="module">
-        import { db, collection, getDocs, query, where, doc, getDoc, orderBy, onAuthStateChanged, auth } from './js/firebase-config.js';
-        
+        import { auth, onAuthStateChanged } from './js/firebase-config.js?v=4.0.0';
+        import { fetchTeams, fetchImages } from './js/api.js?v=4.0.0';
+        import { UI } from './js/ui.js?v=4.0.0';
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const teamId = urlParams.get('id');
+
+        onAuthStateChanged(auth, (user) => {
+            const area = document.getElementById('nav-auth-area');
+            if (user) area.innerHTML = `<a href="/admin/manage.html" class="badge-premium !px-6 !py-3 !text-[10px]">แผงควบคุม</a>`;
+            else area.innerHTML = `<a href="/login.html" class="badge-premium !px-6 !py-3 !text-[10px]">เข้าสู่ระบบ</a>`;
+        });
+
         async function loadTeam() {
-            const params = new URLSearchParams(window.location.search);
-            const teamId = params.get('id');
-            if (!teamId) return window.location.href = 'index.html';
-
-            const imageGrid = document.getElementById('image-grid');
-            const header = document.getElementById('team-header');
+            if (!teamId) return window.location.href = '/index.html';
             
-            try {
-                const teamRef = doc(db, 'teams', teamId);
-                const teamSnap = await getDoc(teamRef);
-                
-                if (teamSnap.exists()) {
-                    const team = teamSnap.data();
-                    const teamColor = team.color || '#ffb800';
-                    document.body.style.setProperty('--team-accent', teamColor);
-
-                    // 🚀 Dynamic SEO Update
-                    const pageTitle = `${team.nameTh || team.name} | คลังกราฟิกฟุตบอล 4K`;
-                    const pageDesc = `ดาวน์โหลดรูปนักเตะตัดฉากหลังและโลโก้สโมสร ${team.nameTh || team.name} คุณภาพสูงสุด 4K สำหรับงานออกแบบสปอร์ต`;
-                    
-                    document.title = pageTitle;
-                    document.getElementById('meta-desc').setAttribute('content', pageDesc);
-                    document.getElementById('og-title').setAttribute('content', pageTitle);
-                    document.getElementById('og-desc').setAttribute('content', pageDesc);
-                    if (team.logoUrl) document.getElementById('og-img').setAttribute('content', team.logoUrl);
-
-                    header.innerHTML = `
-                        <div class="relative w-40 h-40 md:w-56 md:h-56 mx-auto flex items-center justify-center mb-8 floating-asset">
-                            <div class="absolute inset-0 blur-[80px] rounded-full opacity-20" style="background: ${teamColor}"></div>
-                            <img src="${team.logoUrl || 'assets/logo/logo.png'}" class="w-full h-full object-contain relative z-10 filter drop-shadow-2xl">
+            // 🛡️ ดึงข้อมูลทีม
+            const teams = await fetchTeams();
+            const team = teams.find(t => t.id === teamId);
+            
+            if (team) {
+                // 🚀 ใช้ UI.getSafeUrl(team) เพื่อดึงโลโก้สโมสรที่ถูกต้อง
+                const logo = UI.getSafeUrl(team);
+                document.getElementById('team-header').innerHTML = `
+                    <div class="flex flex-col items-center gap-6 animate-fade-up">
+                        <div class="logo-container w-32 h-32 md:w-48 md:h-48 !rounded-[40px]">
+                            <img src="${logo}" class="logo-img w-2/3 h-2/3 object-contain" onerror="this.src='/assets/logo/logo.png'">
                         </div>
-                        <div class="space-y-4">
-                            <p class="text-[12px] font-black uppercase tracking-[0.8em] Thai-font" style="color: ${teamColor}">ค้นพบทรัพยากรในเซกเตอร์แล้ว</p>
-                            <h1 class="thai-title text-white !text-7xl md:!text-9xl tracking-tight">${team.nameTh || team.name}</h1>
-                            <p class="text-white/30 font-bold uppercase tracking-[0.4em] text-[10px] Thai-font">${team.name} • คลังข้อมูลคุณภาพสูง 4K</p>
+                        <div>
+                            <h1 class="text-5xl md:text-7xl font-black tracking-tighter uppercase text-white m-0 Thai-font">${team.nameTh || team.name}</h1>
+                            <p class="text-brand-cyan font-black tracking-[0.4em] text-[10px] mt-2 uppercase">Official Graphic Assets</p>
                         </div>
-                    `;
-                }
+                    </div>
+                `;
+            }
 
-                const q = query(collection(db, 'images'), where('teamId', '==', teamId), orderBy('createdAt', 'desc'));
-                const snap = await getDocs(q);
-                imageGrid.innerHTML = '';
-                
-                // 🧹 กรองเฉพาะข้อมูลที่มี imageUrl จริงๆ เท่านั้น
-                const validAssets = snap.docs
-                    .map(d => ({ id: d.id, ...d.data() }))
-                    .filter(img => img.imageUrl && img.imageUrl.startsWith('http'));
+            // 🖼️ ดึงข้อมูลรูปภาพ (Assets)
+            const assets = await fetchImages(teamId);
+            const grid = document.getElementById('assets-grid');
+            
+            if (!assets || assets.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-20 text-center opacity-30 uppercase tracking-widest text-sm Thai-font">ไม่พบทรัพยากรในสโมสรนี้</div>`;
+                return;
+            }
 
-                if (validAssets.length === 0) {
-                    imageGrid.innerHTML = `
-                        <div class="col-span-full py-32 flex flex-col items-center justify-center space-y-12 animate-fade">
-                            <div class="relative">
-                                <div class="w-40 h-40 bg-white/[0.02] rounded-[40px] flex items-center justify-center border border-white/5 shadow-2xl relative z-10 floating-asset">
-                                    <i data-lucide="database-zap" class="w-16 h-16 text-white/10"></i>
-                                </div>
-                                <div class="absolute inset-0 bg-white/5 blur-[80px] rounded-full "></div>
-                                <div class="absolute -inset-4 border border-white/5 rounded-[50px] animate-[spin_15s_linear_infinite] opacity-20"></div>
-                            </div>
-                            <div class="text-center space-y-6">
-                                <p class="text-[10px] font-black uppercase tracking-[1em] text-white/20 Thai-font">Data Sector Status: Restricted</p>
-                                <h2 class="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter Thai-font">อยู่ระหว่างการนำเข้าข้อมูล</h2>
-                                <p class="text-white/30 text-xs font-medium max-w-lg mx-auto leading-relaxed Thai-font tracking-wide">
-                                    เซกเตอร์นี้กำลังรอการฉีดทรัพยากรกราฟิกระดับ 4K เข้าสู่ระบบ ฐานข้อมูลจะพร้อมใช้งานทันทีเมื่อกระบวนการวิศวกรรมข้อมูลเสร็จสมบูรณ์
-                                </p>
-                            </div>
-                            <div class="flex items-center gap-4 bg-white/[0.03] px-6 py-3 rounded-full border border-white/5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-                                <span class="text-[9px] font-black text-emerald-500 uppercase tracking-widest">Pipeline Status: Operational & Waiting</span>
-                            </div>
-                        </div>
-                    `;
-                    if(window.lucide) lucide.createIcons();
-                    return;
-                }
-
-                validAssets.forEach((img, i) => {
-                    const src = img.imageUrl;
-                    
-                    // 🧠 Smart Detector: ตรวจสอบว่าต้องโหลดเองหรือไม่ (Manual Save)
-                    // ถ้าไม่ใช่ลิงก์จาก ImageBB หรือ Firebase ให้ถือว่าเป็น Manual Save ไว้ก่อนเพื่อความโปร
-                    const isManual = !src.includes('i.ibb.co') && !src.includes('firebasestorage');
-                    
-                    const card = document.createElement('div');
-                    card.className = 'asset-card animate-fade group';
-                    card.style.animationDelay = `${i * 0.05}s`;
-                    
-                    card.innerHTML = `
-                        <div class="asset-preview relative !aspect-[3/4] bg-gradient-to-b from-[#0f172a] to-[#000] overflow-hidden rounded-2xl border border-white/5 group-hover:border-amber-500/30 transition-all duration-500">
-                            <!-- 🏷️ Diagonal Ribbon (Show only for Manual) -->
-                            ${isManual ? `
-                            <div class="absolute top-0 right-0 overflow-hidden w-20 h-20 z-30 pointer-events-none">
-                                <div class="absolute top-3 -right-8 w-28 py-1 bg-amber-500 text-black text-[7px] font-black uppercase tracking-tighter text-center rotate-45 shadow-2xl">
-                                    Manual Save
-                                </div>
-                            </div>
-                            ` : ''}
-
-                            <img src="${src}" class="w-full h-full object-contain object-bottom transition-colors duration-300  p-2">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all p-6 flex flex-col justify-end text-left pointer-events-none">
-                                <p class="text-[9px] font-black uppercase tracking-widest mb-1 Thai-font" style="color: var(--team-accent)">ต้นฉบับคุณภาพสูง</p>
-                                <h3 class="text-white font-black uppercase text-xs tracking-tight">${img.playerName || 'ไม่ระบุชื่อ'}</h3>
-                            </div>
-                        </div>
-
-                        <!-- 💡 Smart Helper Tip (Status Priority) -->
-                        <div class="mt-3 px-3 py-2 ${isManual ? 'bg-amber-500/[0.03] border-amber-500/10' : 'bg-white/[0.02] border-white/5'} border rounded-xl flex items-center gap-2.5 group-hover:bg-amber-500/10 transition-all duration-300">
-                            <div class="w-5 h-5 rounded-lg ${isManual ? 'bg-amber-500/10 text-amber-500' : 'bg-white/5 text-white/20'} flex items-center justify-center flex-shrink-0">
-                                <i data-lucide="${isManual ? 'external-link' : 'check'}" class="w-2.5 h-2.5 ${isManual ? '' : ''}"></i>
-                            </div>
-                            <span class="text-[8px] font-black ${isManual ? 'text-amber-500' : 'text-white/20'} Thai-font tracking-wide leading-tight uppercase">
-                                ${isManual ? 'กรณีเด้งแท็บใหม่' : 'พร้อมดาวน์โหลดตรง'} <br>
-                                <span class="text-white/20 font-bold uppercase tracking-widest text-[7px] italic">
-                                    ${isManual ? '(คลิกขวา > บันทึกรูปภาพ)' : '(ไฟล์ต้นฉบับ 4K)'}
-                                </span>
-                            </span>
-                        </div>
-
-                        <div class="flex items-center justify-between px-1 mt-4 relative z-20">
-                            <span class="text-[9px] font-bold text-white/20 uppercase tracking-widest Thai-font">${img.type || 'ภาพตัดพื้นหลัง'}</span>
-                            <button onclick="downloadResource(event, '${src}', '${img.playerName || 'Asset'}')" class="download-trigger">
-                                <i data-lucide="arrow-down-to-line" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    `;
-                    imageGrid.appendChild(card);
-                    i++;
-                });
-                lucide.createIcons();
-            } catch (e) { console.error(e); }
+            grid.innerHTML = assets.map(a => {
+                // 🚀 ใช้ UI.getSafeUrl(a) เพื่อดึงรูปนักเตะผ่าน Proxy
+                const imgSource = UI.getSafeUrl(a);
+                const playerName = a.playerName || 'STAR_PLAYER';
+                return `
+                <div class="tactile-card group animate-fade-up">
+                    <div class="aspect-[4/5] overflow-hidden p-4">
+                        <img src="${imgSource}" class="w-full h-full object-contain group-hover:scale-110 transition-all duration-700" onerror="this.src='/assets/logo/logo.png'">
+                    </div>
+                    <div class="p-6 border-t border-white/5 space-y-4 bg-white/[0.01]">
+                        <p class="text-xs font-black uppercase tracking-widest text-white/80 truncate Thai-font">${playerName}</p>
+                        <button onclick="downloadImage('${a.imageUrl || a.url}', '${playerName}')" class="badge-premium !w-full !justify-center !py-3 !text-[9px] hover:!bg-brand-cyan hover:!text-black transition-all">ดาวน์โหลด 4K</button>
+                    </div>
+                </div>
+            `;}).join('');
         }
 
-        // 🚀 ระบบดาวน์โหลดระดับโปร (Universal Optimized)
-        window.downloadResource = async (e, url, filename) => {
-            const btn = e.currentTarget;
-            const originalIcon = btn.innerHTML;
-            btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>';
-            lucide.createIcons();
-
+        window.downloadImage = async (url, name) => {
+            UI.showLoader(true);
             try {
-                // 🛠️ พยายามดาวน์โหลดแบบ Direct Blob (ดีที่สุด เพราะตั้งชื่อไฟล์ได้)
-                const response = await fetch(url, { mode: 'cors' });
-                if (!response.ok) throw new Error('CORS_BLOCKED');
-                
-                const blob = await response.blob();
-                const blobUrl = window.URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = blobUrl;
-                a.download = `${filename.replace(/\s+/g, '_')}_DUYDOODEE.png`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                window.URL.revokeObjectURL(blobUrl);
-            } catch (err) {
-                // 🚨 กรณีติด CORS (เซิร์ฟเวอร์ต้นทางบล็อก)
-                console.warn("CORS Blocked - Switching to Direct Download Mode");
-                
-                // แจ้งเตือนผู้ใช้เล็กน้อย (ทางเลือก)
-                const a = document.createElement('a');
-                a.href = url;
-                a.target = '_blank';
-                // พยายามใช้ attribute download (บาง Browser จะช่วยโหลดให้ถ้ากดซ้ำ)
-                a.setAttribute('download', filename); 
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                
-                // แสดง Tooltip หรือ Alert สั้นๆ (ถ้าต้องการ)
-                // alert("เซิร์ฟเวอร์ต้นทางจำกัดการโหลดตรง ระบบกำลังเปิดรูปในแท็บใหม่เพื่อให้คุณบันทึกด้วยตนเอง");
+                await UI.downloadFile(url, name);
             } finally {
-                setTimeout(() => {
-                    btn.innerHTML = originalIcon;
-                    lucide.createIcons();
-                }, 1000);
+                UI.showLoader(false);
             }
         };
 
-        onAuthStateChanged(auth, (user) => {
-            const authArea = document.getElementById('nav-auth-area');
-            if (user) {
-                authArea.innerHTML = `<a href="profile.html" class="btn-azure !py-2 !px-6 !text-[10px] Thai-font">โปรไฟล์</a>`;
-            } else {
-                authArea.innerHTML = `<a href="login.html" class="btn-azure !py-2 !px-6 !text-[10px] Thai-font">เข้าสู่ระบบ</a>`;
-            }
+        window.addEventListener('DOMContentLoaded', () => { 
+            UI.initNavbar();
+            loadTeam(); 
+            if (window.lucide) lucide.createIcons(); 
         });
-
-        loadTeam();
     </script>
-
-    <!-- 🚨 Professional System Alert Modal -->
-    <div id="system-alert-modal" class="fixed inset-0 z-[500] hidden items-center justify-center p-6">
-        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-2xl"></div>
-        <div class="tactile-card relative w-full max-w-lg p-10 rounded-[40px] border-brand-cyan/20 bg-slate-900/40 text-center space-y-8 animate-in fade-in zoom-in duration-300">
-            <div class="relative w-24 h-24 mx-auto">
-                <div class="absolute inset-0 bg-brand-cyan/20 blur-3xl rounded-full animate-pulse"></div>
-                <div class="relative w-full h-full bg-slate-950 border border-brand-cyan/30 rounded-3xl flex items-center justify-center">
-                    <i data-lucide="refresh-cw" class="w-10 h-10 text-brand-cyan animate-spin-slow"></i>
-                </div>
-            </div>
-            <div class="space-y-3">
-                <h2 class="text-white font-black text-3xl uppercase tracking-tighter Thai-font">อยู่ระหว่างการฉีดข้อมูล</h2>
-                <p class="text-slate-400 text-sm Thai-font leading-relaxed">ระบบตรวจพบว่าทรัพยากร (Assets) ในส่วนนี้ยังไม่ถูกเชื่อมต่อ <br> โปรดกลับมาตรวจสอบอีกครั้งเมื่อสถานะเป็น <span class="text-brand-cyan font-bold">READY</span></p>
-            </div>
-            <div class="pt-4 flex flex-col gap-3">
-                <button onclick="history.back()" class="w-full py-4 bg-brand-cyan text-black rounded-2xl font-black text-xs uppercase tracking-widest hover:brightness-110 transition-all">ย้อนกลับสู่เซกเตอร์ก่อนหน้า</button>
-                <p class="text-[8px] text-slate-600 font-black uppercase tracking-[0.4em]">Protocol: 204_NO_CONTENT_FOUND</p>
-            </div>
-        </div>
-    </div>
-    <style>
-        .animate-spin-slow { animation: spin 3s linear infinite; }
-        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    </style>
-    </body>
+</body>
 </html>

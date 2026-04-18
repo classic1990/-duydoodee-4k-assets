@@ -1,19 +1,30 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./public/**/*.{html,js}",
-  ],
+  content: ["./public/**/*.{html,js}"],
   theme: {
     extend: {
       colors: {
-        'brand-bg': '#020617', // Slate 950
-        'brand-card': 'rgba(15, 23, 42, 0.6)', // Slate 900 translucent
-        'brand-cyan': '#22d3ee', // Cyan 400
-        'brand-cyan-glow': 'rgba(34, 211, 238, 0.2)',
+        'brand-cyan': '#22d3ee',
+        'brand-gold': '#22d3ee',
+        'brand-bg': '#0a0b10',
+        'brand-card': 'rgba(20, 22, 32, 0.4)',
+        'brand-crimson': '#050811',
+      },
+      fontFamily: {
+        'sans': ['Inter', 'Kanit', 'sans-serif'],
+        'montserrat': ['Montserrat', 'sans-serif'],
+        'kanit': ['Kanit', 'sans-serif'],
+      },
+      backgroundImage: {
+        'azure-gradient': 'linear-gradient(135deg, #22d3ee 0%, #B8860B 100%)',
+        'glass-gradient': 'linear-gradient(135deg, rgba(34, 211, 238, 0.1) 0%, transparent 100%)',
       },
       boxShadow: {
-        'tactile': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06), inset 0 1px 0 0 rgba(255, 255, 255, 0.05)',
-        'cyan-glow': '0 0 20px rgba(34, 211, 238, 0.15)',
+        'glow-cyan': '0 0 20px rgba(34, 211, 238, 0.3)',
+        'premium': '0 40px 80px rgba(0,0,0,0.5), 0 0 40px rgba(34, 211, 238, 0.3)',
+      },
+      dropShadow: {
+        'glow-cyan': '0 0 20px rgba(34, 211, 238, 0.3)',
       }
     },
   },

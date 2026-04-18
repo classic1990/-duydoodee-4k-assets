@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เพิ่มข้อมูลมวลชน | ศูนย์บัญชาการดุ่ยดูดี</title>
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="icon" type="image/png" href="../assets/logo/logo.png">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="custom-scrollbar">
+    <div class="mesh-container">
+        <div class="mesh-orb orb-1"></div>
+        <div class="mesh-orb orb-2"></div>
+    </div>
+
+    <!-- 📱 ส่วนหัวโหมดมือถือ -->
+    <div class="lg:hidden fixed top-0 w-full z-[100] bg-black/80 backdrop-blur-xl border-b border-white/5 p-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <img src="../assets/logo/logo.png" class="w-8 h-8" alt="โลโก้">
+            <span class="font-black uppercase tracking-tighter text-sm text-white">DDS <span class="text-brand-cyan">INJECTION</span></span>
+        </div>
+        <button id="sidebar-toggle" class="p-2 bg-white/5 rounded-lg border border-white/10">
+            <i data-lucide="menu" class="text-brand-cyan"></i>
+        </button>
+    </div>
+
+    <div class="admin-layout">
+        <!-- 🧭 แถบเมนูด้านข้าง -->
+        <aside id="sidebar" class="sidebar-v2">
+            <div class="p-8 space-y-10 flex flex-col h-full">
+                <a href="../index.html" class="flex items-center gap-4 group no-underline">
+                    <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:border-brand-cyan transition-all">
+                        <img src="../assets/logo/logo.png" class="w-7 h-7" alt="โลโก้">
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black text-brand-cyan uppercase tracking-widest m-0 leading-none">DUYDOODEE</p>
+                        <p class="text-sm font-black text-white uppercase tracking-tighter m-0">ศูนย์บัญชาการ</p>
+                    </div>
+                </a>
+                <nav class="flex-grow space-y-1">
+                    <a href="/admin/manage.html" class="menu-item"><i data-lucide="layout-grid"></i> แดชบอร์ด</a>
+                    <a href="/admin/upload.html" class="menu-item active"><i data-lucide="plus-circle"></i> เพิ่มข้อมูล</a>
+                    <a href="/admin/cleanup.html" class="menu-item"><i data-lucide="trash-2"></i> ล้างข้อมูล</a>
+                    <a href="/admin/users.html" class="menu-item"><i data-lucide="users"></i> จัดการสิทธิ์</a>
+                    <a href="/admin/system.html" class="menu-item"><i data-lucide="settings"></i> วิศวกรรมระบบ</a>
+                </nav>
+                <div class="pt-6 border-t border-white/5">
+                    <div class="flex items-center gap-3 mb-6 px-4">
+                        <img id="admin-photo" src="../assets/logo/logo.png" class="w-8 h-8 rounded-full border border-white/20">
+                        <div class="overflow-hidden">
+                            <p id="admin-name" class="text-xs font-bold text-white truncate">ผู้ดูแลระบบ</p>
+                            <p class="text-[8px] text-gray-500 uppercase tracking-widest">สิทธิ์ควบคุมสูงสุด</p>
+                        </div>
+                    </div>
+                    <a href="../index.html" class="menu-item !text-rose-400 !m-0"><i data-lucide="log-out"></i> ออกจากระบบ</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ⚡ ส่วนเนื้อหาหลัก -->
+        <main class="main-work-area">
+            <div class="max-w-5xl mx-auto space-y-12">
+                <header class="space-y-2">
+                    <p class="text-[10px] font-black text-brand-cyan uppercase tracking-[0.4em]">Smart Asset Injection Engine</p>
+                    <h1 class="text-5xl md:text-6xl font-black tracking-tighter uppercase">ระบบ <span class="text-brand-cyan text-premium-gradient">เพิ่มข้อมูลมวลชน</span></h1>
+                </header>
+
+                <div class="glass-card p-8 md:p-12 space-y-10">
+                    <!-- 🎯 การตั้งค่าข้อมูล -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="space-y-3">
+                            <label class="text-[10px] font-black text-white/30 uppercase tracking-widest ml-1">เป้าหมาย (ลีก)</label>
+                            <select id="league-select" class="w-full bg-black/40 border border-white/5 rounded-2xl px-6 py-4 text-xs font-black uppercase outline-none focus:border-brand-cyan transition-all">
+                                <!-- ดึงข้อมูลอัตโนมัติ -->
+                            </select>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="text-[10px] font-black text-white/30 uppercase tracking-widest ml-1">สโมสรต้นสังกัด</label>
+                            <div class="relative">
+                                <input type="text" id="team-search" placeholder="ค้นหาชื่อสโมสร..." 
+                                    class="w-full bg-black/40 border border-white/5 rounded-2xl py-4 px-6 text-sm font-bold focus:border-brand-cyan outline-none transition-all placeholder:text-white/20">
+                                <div id="team-results" class="absolute top-full left-0 w-full bg-[#0a0b10] border border-white/10 rounded-2xl mt-3 max-h-64 overflow-y-auto hidden z-[110] custom-scrollbar shadow-premium"></div>
+                                <input type="hidden" id="team-id-hidden">
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="text-[10px] font-black text-white/30 uppercase tracking-widest ml-1">ประเภทไฟล์</label>
+                            <div class="flex items-center gap-4">
+                                <select id="type-select" class="flex-grow bg-black/40 border border-white/5 rounded-2xl px-6 py-4 text-xs font-black uppercase outline-none focus:border-brand-cyan transition-all">
+                                    <option value="RENDER">ภาพ 4K RENDER</option>
+                                    <option value="LOGO">โลโก้ (LOGO)</option>
+                                </select>
+                                <div class="flex items-center gap-3 px-6 py-4 bg-white/5 border border-white/5 rounded-2xl">
+                                    <input type="checkbox" id="is-vip-only" class="w-4 h-4 accent-brand-cyan">
+                                    <label for="is-vip-only" class="text-[9px] font-black text-white/40 uppercase tracking-tighter">VIP</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 🖼️ แหล่งฝากรูป (ปรับปรุงใหม่ให้กดง่าย) -->
+                    <div class="space-y-5">
+                        <label class="text-[10px] font-black text-white/30 uppercase tracking-widest ml-1">แหล่งรับฝากรูปภายนอก (EXTERNAL STORAGE)</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <a href="https://imgbb.com/upload" target="_blank" class="p-5 bg-white/5 border border-white/5 rounded-3xl hover:border-brand-cyan/40 transition-all group flex flex-col items-center no-underline text-white">
+                                <i data-lucide="upload-cloud" class="w-6 h-6 text-brand-cyan mb-2"></i>
+                                <p class="text-[9px] font-black uppercase tracking-widest m-0">ImgBB</p>
+                            </a>
+                            <a href="https://postimages.org/" target="_blank" class="p-5 bg-white/5 border border-white/5 rounded-3xl hover:border-emerald-500/40 transition-all group flex flex-col items-center no-underline text-white">
+                                <i data-lucide="image" class="w-6 h-6 text-emerald-500 mb-2"></i>
+                                <p class="text-[9px] font-black uppercase tracking-widest m-0">PostImages</p>
+                            </a>
+                            <a href="https://imgur.com/upload" target="_blank" class="p-5 bg-white/5 border border-white/5 rounded-3xl hover:border-indigo-500/40 transition-all group flex flex-col items-center no-underline text-white">
+                                <i data-lucide="share-2" class="w-6 h-6 text-indigo-500 mb-2"></i>
+                                <p class="text-[9px] font-black uppercase tracking-widest m-0">Imgur</p>
+                            </a>
+                            <a href="https://imgchest.com/" target="_blank" class="p-5 bg-white/5 border border-white/5 rounded-3xl hover:border-rose-500/40 transition-all group flex flex-col items-center no-underline text-white">
+                                <i data-lucide="box" class="w-6 h-6 text-rose-500 mb-2"></i>
+                                <p class="text-[9px] font-black uppercase tracking-widest m-0">ImgChest</p>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 🔗 กล่องใส่ลิงก์ข้อมูล -->
+                    <div class="space-y-5">
+                        <div class="flex justify-between items-center px-1">
+                            <label class="text-[10px] font-black text-white/30 uppercase tracking-widest">ข้อมูลลิงก์ (ระบบจะตรวจจับ URL อัตโนมัติ)</label>
+                            <span id="url-count" class="bg-brand-cyan/10 text-brand-cyan text-[9px] font-black px-4 py-1.5 rounded-full border border-brand-cyan/20 uppercase tracking-widest">0 รายการ</span>
+                        </div>
+                        <textarea id="bulk-area" 
+                            class="w-full h-80 bg-black/60 border border-white/5 rounded-[32px] p-8 text-xs font-mono text-brand-cyan/80 focus:border-brand-cyan/50 outline-none transition-all custom-scrollbar placeholder:text-white/5 leading-relaxed" 
+                            placeholder="วางลิงก์ที่นี่ (วางข้อความที่มี URL ปนอยู่ได้เลย ระบบจะคัดแยกให้เอง)..."></textarea>
+                    </div>
+
+                    <button id="start-bulk-btn" class="btn-premium w-full !py-8 !text-[13px] !tracking-[0.4em]">
+                        เริ่มต้นการซิงโครไนซ์ข้อมูล <i data-lucide="zap" class="w-5 h-5 ml-2 fill-current"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../js/admin-upload.js"></script>
+</body>
+</html>

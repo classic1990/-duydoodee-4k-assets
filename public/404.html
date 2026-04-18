@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - SECTOR NOT FOUND | DUYDOODEE</title>
+
+    <link rel="stylesheet" href="css/output.css">
+    <link rel="icon" type="image/png" href="assets/logo/logo.png">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at 50% -20%, #0a1221 0%, #02040a 80%) no-repeat fixed !important;
+        }
+
+        .error-card {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(40px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 40px;
+        }
+
+        .glitch-text {
+            text-shadow: 2px 0 #22d3ee, -2px 0 #f43f5e;
+            animation: glitch 3s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch {
+            0% {
+                text-shadow: 2px 0 #22d3ee, -2px 0 #f43f5e;
+            }
+
+            50% {
+                text-shadow: -2px 0 #22d3ee, 2px 0 #f43f5e;
+            }
+
+            100% {
+                text-shadow: 2px 0 #22d3ee, -2px 0 #f43f5e;
+            }
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-6 overflow-hidden Thai-font">
+
+    <!-- 🌌 Dynamic Mesh Background -->
+    <div class="mesh-container">
+        <div class="mesh-orb orb-1"></div>
+        <div class="mesh-orb orb-2"></div>
+        <div class="mesh-orb orb-3"></div>
+    </div>
+
+    <div class="max-w-2xl w-full text-center space-y-10 animate-fade">
+        <!-- 🏗️ Error Asset -->
+        <div class="relative inline-block">
+            <div class="absolute inset-0 bg-brand-cyan/20 blur-[100px] rounded-full animate-pulse"></div>
+            <div
+                class="relative error-card p-12 md:p-20 shadow-2xl space-y-6 border-brand-cyan/10 group hover:border-brand-cyan/30 transition-all duration-700">
+                <div
+                    class="w-24 h-24 bg-white/5 rounded-3xl flex items-center justify-center border border-white/10 mx-auto mb-8 group-hover:scale-110 group-hover:rotate-12 transition-all">
+                    <img src="assets/logo/logo.png" alt="Logo" class="w-14 h-14 brightness-125">
+                </div>
+
+                <h1
+                    class="text-8xl md:text-9xl font-[1000] tracking-tighter text-sapphire-gradient glitch-text leading-none">
+                    404</h1>
+
+                <div class="space-y-2">
+                    <p class="text-xl md:text-2xl font-black uppercase tracking-widest text-white">ตรวจไม่พบพิกัดข้อมูล
+                    </p>
+                    <p class="text-xs md:text-sm font-bold uppercase tracking-[0.4em] text-white/30">Sector Not Found in
+                        Database</p>
+                </div>
+
+                <div class="h-px w-20 bg-brand-cyan/30 mx-auto"></div>
+
+                <p
+                    class="text-white/40 text-[10px] md:text-xs leading-relaxed max-w-sm mx-auto uppercase tracking-widest">
+                    ระบบไม่สามารถเข้าถึงทรัพยากรที่คุณร้องขอได้
+                    เนื่องจากลิงก์อาจมีการเปลี่ยนแปลงหรือถูกลบออกจากคลังข้อมูลถาวร
+                </p>
+
+                <div class="pt-6">
+                    <a href="index.html" class="btn-azure inline-flex items-center gap-3 !px-10">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        กลับสู่ศูนย์ควบคุมหลัก
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🏁 Footer Branding -->
+        <div class="flex flex-col items-center gap-4 opacity-30">
+            <p class="text-[9px] font-black uppercase tracking-[0.6em]">System Protocol: DUYVISION Core v4.0</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        window.addEventListener('DOMContentLoaded', () => { if (window.lucide) lucide.createIcons(); });
+    </script>
+</body>
+
+</html>

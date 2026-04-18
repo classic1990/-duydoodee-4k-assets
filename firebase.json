@@ -2,26 +2,25 @@
   "firestore": {
     "rules": "firestore.rules"
   },
+  "functions": {
+    "source": "functions"
+  },
   "hosting": {
-    "site": "classic-e8ab7",
     "public": "public",
     "cleanUrls": true,
     "trailingSlash": false,
+    "rewrites": [
+      { "source": "/admin", "destination": "/admin/manage.html" },
+      { "source": "/admin/upload", "destination": "/admin/upload.html" },
+      { "source": "/admin/users", "destination": "/admin/users.html" },
+      { "source": "/admin/system", "destination": "/admin/system.html" },
+      { "source": "/admin/cleanup", "destination": "/admin/cleanup.html" },
+      { "source": "/admin/import", "destination": "/admin/import.html" }
+    ],
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
-    ],
-    "headers": [
-      {
-        "source": "/**",
-        "headers": [
-          {
-            "key": "Cross-Origin-Opener-Policy",
-            "value": "same-origin-allow-popups"
-          }
-        ]
-      }
     ]
   }
 }

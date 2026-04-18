@@ -10,14 +10,14 @@
 ---
 
 ## 🌟 Vision & Overview
-**DUYดูDEE** (ดู-ดี) คือนิยามใหม่ของคลังข้อมูลกราฟิก (Asset Management Platform) ที่ถูกวิศวกรรมขึ้นมาเพื่อความสมบูรณ์แบบในระดับ 4K ตัวระบบถูกออกแบบด้วยสถาปัตยกรรม **Deep Midnight Sapphire** มอบประสบการณ์การใช้งานที่ดุดัน ล้ำสมัย และไหลลื่นดุจ Command Center ระดับโลก
+**DUYVISION** (ดู-ดี) คือนิยามใหม่ของคลังข้อมูลกราฟิก (Asset Management Platform) ที่ถูกวิศวกรรมขึ้นมาเพื่อความสมบูรณ์แบบในระดับ 4K ตัวระบบถูกออกแบบด้วยสถาปัตยกรรม **Deep Midnight Sapphire** มอบประสบการณ์การใช้งานที่ดุดัน ล้ำสมัย และไหลลื่นดุจ Command Center ระดับโลก
 
 ## 🚀 Core Engine Features
 *   **4K Global Search Engine:** ระบบค้นหาอัจฉริยะที่เข้าถึงฐานข้อมูลนักเตะและสโมสรแบบ Real-time พร้อมผลลัพธ์แบบ Cinematic Overlay
 *   **Bento-Grid Architecture:** การจัดวางเลย์เอาต์ลีคและทีมที่สวยงาม ทันสมัย และรองรับการแสดงผลทุกหน้าจอ
 *   **Dynamic Asset Injection:** ระบบแสดงผลทรัพยากรแบบ Lazy Loading เพื่อประสิทธิภาพสูงสุด ลดการใช้ทรัพยากรเครื่องผู้ใช้
 *   **Elite UI/UX:** เอฟเฟกต์ Glassmorphism, 3D Elevation และ Dynamic Glow ที่เปลี่ยนตามสีสโมสรอัตโนมัติ
-*   **Intelligent Insights:** ติดตั้งระบบ **Amplitude Analytics & Session Replay** เพื่อวิเคราะห์พฤติกรรมผู้ใช้และยกระดับระบบให้ดียิ่งขึ้น
+*   **Intelligent Insights:** ติดตั้งระบบ **Amplitude Analytics & Session Replay** เพื่อวิเคราะห์พฤติกรรมผู้ใช้และยกระดับระบบให้ดียิ่งยิ่งขึ้น
 
 ## 🛡️ Enterprise Security Protocol
 ระบบใช้โครงสร้างความปลอดภัยระดับสูงผ่าน **Firestore Security Shield** และ **RBAC**:
@@ -29,15 +29,19 @@
 ## 📁 System Architecture
 ```bash
 public/
+├── admin/           # Command Center Modules
+│   ├── manage.html  # Assets Dashboard
+│   ├── upload.html  # Data Injection
+│   ├── cleanup.html # System Sanitizer
+│   ├── users.html   # Access Control
+│   └── system.html  # Kernel Engineering
 ├── css/             # Production Grade CSS (Compiled & Minified)
 ├── js/              # Firebase Modules & Analytics Engine
 ├── assets/          # 4K Raster & Vector Identities
 │
 ├── index.html       # Global Portal
 ├── league.html      # Sector Selection
-├── team.html        # 4K Asset Gallery & Pro Download
-├── admin-manage.html# Command Center (Management)
-└── admin-system.html# Kernel Engineer (Sync / Purge)
+└── team.html        # 4K Asset Gallery & Pro Download
 ```
 
 ## 🛠 Engineering & Deployment

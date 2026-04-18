@@ -1,261 +1,166 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ศูนย์ควบคุมสมาชิก | DUYดูDEE</title>
+    <title>เข้าสู่ระบบสมาชิก | DUYDOODEE SPORT</title>
     <link rel="stylesheet" href="css/output.css">
     <link rel="icon" type="image/png" href="assets/logo/logo.png">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        .login-card { max-width: 450px; width: 100%; z-index: 10; }
-        .tab-btn { padding-bottom: 12px; border-bottom: 2px solid transparent; color: rgba(255,255,255,0.3); font-weight: 900; font-size: 12px; letter-spacing: 0.2em; transition: all 0.3s; cursor: pointer; }
-        .tab-btn.active { border-color: var(--clr-gold); color: white; }
-        .form-input-v2 { width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px 20px; color: white; outline: none; transition: all 0.3s; }
-        .form-input-v2:focus { border-color: var(--clr-gold); background: rgba(255,255,255,0.06); }
-    </style>
-
-    <style>
-        :root { --brand-cyan: #22d3ee; --brand-bg: #050811; --card-bg: rgba(15, 23, 42, 0.5); --card-border: rgba(255,255,255,0.05); }
-        body { background-color: var(--brand-bg) !important; color: #f8fafc !important; }
-        .tactile-card { background: var(--card-bg) !important; border: 1px solid var(--card-border) !important; backdrop-filter: blur(20px) !important; transition: border-color 0.3s ease, background 0.3s ease !important; }
-        .tactile-card:hover { border-color: rgba(34, 211, 238, 0.4) !important; background: rgba(15, 23, 42, 0.8) !important; box-shadow: -4px 0 0 var(--brand-cyan) !important; } /* Flat Color Band Hover Instead of Bouncing */
-        .image-preview-box { background: rgba(0,0,0,0.4) !important; border: 1px solid rgba(255,255,255,0.05) !important; transition: border-color 0.3s ease !important; }
-        .group:hover .image-preview-box { border-color: var(--brand-cyan) !important; }
-        .hero-banner-v2 { background-image: linear-gradient(to right, rgba(5, 8, 17, 0.95) 0%, rgba(5, 8, 17, 0.3) 60%, transparent 100%), linear-gradient(to bottom, transparent 60%, rgba(5, 8, 17, 1) 100%), url("./assets/logo/ban.png") !important; background-size: cover !important; background-position: center 25% !important; background-attachment: fixed !important; }
-    </style></head>
-<body class="royal-bg flex items-center justify-center min-h-screen p-8 overflow-hidden">
-    
-    <!-- 🌌 Dynamic Mesh Background -->
+</head>
+<body class="royal-bg flex items-center justify-center min-h-screen p-4 md:p-8 Thai-font selection:bg-brand-cyan/30">
     <div class="mesh-container">
         <div class="mesh-orb orb-1"></div>
         <div class="mesh-orb orb-2"></div>
         <div class="mesh-orb orb-3"></div>
     </div>
-    
-    <div class="login-card team-selection-card !p-10 border-white/10 text-center relative animate-fade">
-        <!-- 🛰️ ส่วนหัว -->
-        <div class="space-y-6 mb-10">
-            <div class="logo-container-premium w-20 h-20 shadow-2xl mx-auto">
-                <div class="logo-inner-box">
-                    <img src="assets/logo/logo.png" alt="Logo" class="w-12 h-12 brightness-125">
+
+    <div class="login-card tactile-card !p-10 border-white/10 text-center relative animate-fade">
+        <div class="space-y-4 md:space-y-6 mb-8 md:mb-10">
+            <a href="/index.html" class="inline-block">
+                <div class="w-16 h-16 md:w-20 md:h-20 bg-white/5 rounded-3xl flex items-center justify-center border border-white/10 hover:border-brand-cyan/50 transition-all duration-500 shadow-2xl mx-auto">
+                    <img src="/assets/logo/logo.png" alt="Logo" class="w-10 h-10 md:w-12 md:h-12 brightness-125">
                 </div>
-            </div>
+            </a>
             <div>
-                <p class="logo-text-premium text-[9px] font-[900] uppercase tracking-[0.6em]  Thai-font">ระบบจัดการการเข้าถึงสมาชิก</p>
-                <h1 class="thai-title text-white !text-4xl tracking-normal mt-2">ศูนย์ควบคุมสมาชิก</h1>
+                <p class="text-[9px] font-black uppercase tracking-[0.6em] text-white/30">IDENTITY VERIFICATION</p>
+                <h1 class="text-white text-3xl md:text-4xl font-black uppercase tracking-tighter mt-2">ดุ่ยดูดี<span class="text-brand-cyan">สปอต</span></h1>
             </div>
         </div>
 
-        <!-- 📑 แถบเลือกสลับ -->
-        <div class="flex justify-center gap-8 mb-8 border-b border-white/5">
-            <div id="tab-login" class="tab-btn active Thai-font">เข้าสู่ระบบ</div>
-            <div id="tab-register" class="tab-btn Thai-font">สมัครสมาชิก</div>
+        <div class="flex justify-center gap-8 mb-6 md:mb-8 border-b border-white/5">
+            <div id="tab-login" class="tab-btn active">เข้าสู่ระบบ</div>
+            <div id="tab-register" class="tab-btn">สมัครสมาชิก</div>
         </div>
 
-        <!-- 📝 ส่วนฟอร์ม -->
-        <div id="auth-forms" class="space-y-6 text-left relative z-10">
-            <!-- กล่องแจ้งเตือน -->
-            <div id="auth-alert" class="hidden p-4 rounded-xl text-[11px] font-black uppercase tracking-widest text-center Thai-font"></div>
+        <div id="auth-forms" class="space-y-5 md:space-y-6 text-left relative z-10">
+            <div id="auth-alert" class="hidden p-4 rounded-xl text-[11px] font-black uppercase tracking-widest text-center"></div>
 
-            <div id="register-fields" class="hidden space-y-4">
-                <input type="text" id="reg-name" placeholder="ชื่อแสดงผลของคุณ" class="form-input-v2 font-bold uppercase text-xs Thai-font">
-            </div>
+            <form id="login-form" class="space-y-4 md:space-y-5 relative">
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black text-white/30 uppercase tracking-widest ml-1">ที่อยู่อีเมล</label>
+                    <input type="email" id="login-email" class="form-input-v2" placeholder="name@example.com" required>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black text-white/30 uppercase tracking-widest ml-1">รหัสผ่าน</label>
+                    <input type="password" id="login-password" class="form-input-v2" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary-cyan w-full justify-center !py-4 !rounded-xl shadow-xl shadow-cyan-500/10 font-black">
+                    ยืนยันตัวตน <i data-lucide="shield-check" class="w-4 h-4 ml-2"></i>
+                </button>
+            </form>
 
-            <div class="space-y-4">
-                <input type="email" id="auth-email" placeholder="อีเมลแอดเดรส" class="form-input-v2 font-bold uppercase text-xs Thai-font">
-                <input type="password" id="auth-password" placeholder="รหัสผ่านเข้าสู่ระบบ" class="form-input-v2 font-bold uppercase text-xs Thai-font">
-            </div>
+            <form id="register-form" class="space-y-4 md:space-y-5 hidden">
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black text-white/30 uppercase tracking-widest ml-1">ชื่อ-นามสกุล</label>
+                    <input type="text" id="reg-name" class="form-input-v2" placeholder="ระบุชื่อจริงของคุณ">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black text-white/30 uppercase tracking-widest ml-1">ที่อยู่อีเมล</label>
+                    <input type="email" id="reg-email" class="form-input-v2" placeholder="name@example.com" required>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black text-white/30 uppercase tracking-widest ml-1">รหัสผ่าน</label>
+                    <input type="password" id="reg-password" class="form-input-v2" placeholder="•••••••• (6 ตัวขึ้นไป)" required>
+                </div>
+                <button type="submit" class="btn-primary-cyan w-full justify-center !py-4 !rounded-xl shadow-xl shadow-cyan-500/10 font-black">
+                    สร้างบัญชีใหม่ <i data-lucide="user-plus" class="w-4 h-4 ml-2"></i>
+                </button>
+            </form>
 
-            <button id="main-auth-btn" class="btn-azure w-full justify-center py-4 !rounded-xl !text-[11px] font-black tracking-widest Thai-font">
-                เริ่มต้นการเชื่อมต่อ
+            <button id="google-btn" class="w-full py-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-white font-bold text-xs flex items-center justify-center gap-3 transition-all group">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/action/google.svg" class="w-5 h-5 group-hover:scale-110 transition-transform">
+                เชื่อมต่อด้วย Google
             </button>
-
-            <!-- 🔵 ตัวแบ่งล็อกอินโซเชียล -->
-            <div class="flex items-center gap-4 py-2">
-                <div class="h-px flex-grow bg-white/5"></div>
-                <span class="text-[9px] font-black text-white/20 uppercase tracking-widest Thai-font">หรือเชื่อมต่อผ่าน</span>
-                <div class="h-px flex-grow bg-white/5"></div>
-            </div>
-
-            <button id="google-btn" class="w-full flex items-center justify-center gap-4 py-4 bg-white text-black rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-cyan-400 transition-all Thai-font">
-                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-4 h-4">
-                ยืนยันตัวตนผ่าน Google
-            </button>
-        </div>
-
-        <div class="mt-10 pt-6 border-t border-white/5">
-            <a href="index.html" class="text-[10px] font-black uppercase tracking-[0.3em] text-white/20 hover:text-cyan-400 transition-colors Thai-font">← กลับสู่หน้าหลักระบบ</a>
         </div>
     </div>
 
     <script type="module">
-        import { auth, db, googleProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, doc, setDoc, getDoc, serverTimestamp, signOut } from './js/firebase-config.js';
-        import { trackEvent, identifyUser } from './js/amplitude-init.js';
+        import { auth, db, googleProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, doc, setDoc, getDoc, serverTimestamp } from './js/firebase-config.js?v=4.0.0';
+        import { UI } from './js/ui.js?v=4.0.0';
 
-        const tabLogin = document.getElementById('tab-login');
-        const tabRegister = document.getElementById('tab-register');
-        const regFields = document.getElementById('register-fields');
-        const mainBtn = document.getElementById('main-auth-btn');
+        const loginForm = document.getElementById('login-form');
+        const regForm = document.getElementById('register-form');
         const alertBox = document.getElementById('auth-alert');
-        
-        let isLoginMode = true;
 
-        // 🔄 1. ระบบสลับ Tab (แก้ไขให้ไม่มีบัค)
-        tabLogin.onclick = () => { isLoginMode = true; toggleTabs(); };
-        tabRegister.onclick = () => { isLoginMode = false; toggleTabs(); };
+        // Tab Switching
+        document.getElementById('tab-login').onclick = () => {
+            document.getElementById('tab-login').classList.add('active');
+            document.getElementById('tab-register').classList.remove('active');
+            loginForm.classList.remove('hidden');
+            regForm.classList.add('hidden');
+        };
+        document.getElementById('tab-register').onclick = () => {
+            document.getElementById('tab-register').classList.add('active');
+            document.getElementById('tab-login').classList.remove('active');
+            regForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+        };
 
-        function toggleTabs() {
-            tabLogin.classList.toggle('active', isLoginMode);
-            tabRegister.classList.toggle('active', !isLoginMode);
-            regFields.classList.toggle('hidden', isLoginMode);
-            mainBtn.innerText = isLoginMode ? "เริ่มต้นการเชื่อมต่อ" : "สร้างบัญชีใหม่";
-            alertBox.classList.add('hidden');
-        }
-
-        // 🛡️ 2. ระบบเช็คสถานะแบน
-        async function checkBanStatus(user) {
-            const snap = await getDoc(doc(db, 'users', user.uid));
-            if (snap.exists() && snap.data().status === 'banned') {
-                showAlert("ขออภัย: บัญชีของคุณถูกระงับการใช้งานถาวร", "bg-rose-500/10 text-rose-500 border border-rose-500/20");
-                await signOut(auth);
-                return true;
-            }
-            return false;
-        }
-
-        function showAlert(msg, classes) {
+        const showAlert = (msg, isError = true) => {
             alertBox.innerText = msg;
-            alertBox.className = `p-4 rounded-xl text-[11px] font-black uppercase tracking-widest text-center Thai-font ${classes}`;
+            alertBox.className = `p-4 rounded-xl text-[11px] font-black uppercase tracking-widest text-center ${isError ? 'bg-rose-500/10 text-rose-500' : 'bg-emerald-500/10 text-emerald-500'}`;
             alertBox.classList.remove('hidden');
-        }
+        };
 
-        // 💾 3. บันทึกข้อมูลผู้ใช้
-        async function syncUser(user, customName = null, isNewUser = false, method = 'Email') {
+        async function syncUser(user, isNew = false) {
             const userRef = doc(db, 'users', user.uid);
-            const userSnap = await getDoc(userRef);
-            
-            const role = user.email === 'duy.kan1234@gmail.com' ? 'super-admin' : 'member';
-
-            if (!userSnap.exists()) {
+            const snap = await getDoc(userRef);
+            if (!snap.exists() || isNew) {
                 await setDoc(userRef, {
                     uid: user.uid,
                     email: user.email,
-                    displayName: customName || user.displayName || user.email.split('@')[0],
-                    photoURL: user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.email)}&background=1e293b&color=fff`,
-                    role: role,
+                    displayName: user.displayName,
+                    photoURL: user.photoURL,
+                    role: isNew ? 'member' : (snap.exists() ? snap.data().role : 'member'),
                     status: 'active',
-                    createdAt: serverTimestamp(),
                     lastLogin: serverTimestamp()
-                });
-
-                // 📈 Amplitude: Account Created
-                identifyUser({
-                    accountType: 'Personal',
-                    signupMethod: method,
-                    role: role,
-                    accountId: user.uid
-                });
-                trackEvent('Account Created', {
-                    'signup method': method,
-                    'account type': 'Personal',
-                    'is email verification required': false,
-                    'landing page path': window.location.pathname
-                });
+                }, { merge: true });
             } else {
                 await setDoc(userRef, { lastLogin: serverTimestamp() }, { merge: true });
-                const userData = userSnap.data();
-                
-                // 📈 Amplitude: Identify existing user
-                identifyUser({
-                    loginMethod: method,
-                    role: userData.role || 'member',
-                    accountId: user.uid
-                });
             }
-
-            // 📈 Amplitude: Login Completed
-            trackEvent('Login Completed', {
-                'login method': method,
-                'is sso': method === 'Google',
-                'auth provider': method,
-                'is first login': isNewUser
-            });
         }
 
-        // ⚡ 4. การทำงานหลัก (Login/Register)
-        mainBtn.onclick = async () => {
-            const email = document.getElementById('auth-email').value;
-            const pass = document.getElementById('auth-password').value;
+        async function handleAuthSuccess(user) {
+            await syncUser(user);
+            // ตรวจสอบสิทธิ์และนำทาง
+            const userSnap = await getDoc(doc(db, 'users', user.uid));
+            const data = userSnap.data();
             
-            if(!email || !pass) return showAlert("กรุณากรอกข้อมูลให้ครบถ้วนตามความจริง", "bg-amber-500/10 text-amber-500");
-
-            mainBtn.disabled = true;
-            mainBtn.innerText = "กำลังประมวลผล...";
-
-            try {
-                if(isLoginMode) {
-                    const result = await signInWithEmailAndPassword(auth, email, pass);
-                    const isBanned = await checkBanStatus(result.user);
-                    if(!isBanned) {
-                        await syncUser(result.user, null, false, 'Email');
-                        window.location.href = 'profile.html';
-                    }
-                } else {
-                    const name = document.getElementById('reg-name').value;
-                    if(!name) { 
-                        mainBtn.disabled = false; 
-                        mainBtn.innerText = "สร้างบัญชีใหม่";
-                        return showAlert("กรุณาระบุชื่อแสดงผลของคุณ", "bg-amber-500/10 text-amber-500"); 
-                    }
-                    
-                    const result = await createUserWithEmailAndPassword(auth, email, pass);
-                    await updateProfile(result.user, { displayName: name });
-                    await syncUser(result.user, name, true, 'Email');
-                    showAlert("สร้างบัญชีสำเร็จ! กำลังเชื่อมต่อฐานข้อมูล...", "bg-emerald-500/10 text-emerald-500");
-                    setTimeout(() => window.location.href = 'profile.html', 1500);
-                }
-            } catch (e) {
-                console.error(e);
-                let errorThai = "เกิดข้อผิดพลาดในการเชื่อมต่อ";
-                if(e.code === 'auth/email-already-in-use') errorThai = "อีเมลนี้ถูกใช้งานไปแล้วในระบบ";
-                if(e.code === 'auth/weak-password') errorThai = "รหัสผ่านต้องมีความยาวอย่างน้อย 6 ตัวอักษร";
-                if(e.code === 'auth/invalid-credential') errorThai = "อีเมลหรือรหัสผ่านไม่ถูกต้อง";
-                
-                showAlert(errorThai, "bg-rose-500/10 text-rose-500");
-                mainBtn.disabled = false;
-                mainBtn.innerText = isLoginMode ? "เริ่มต้นการเชื่อมต่อ" : "สร้างบัญชีใหม่";
-
-                // 📈 Amplitude: Error Encountered
-                trackEvent('Error Encountered', {
-                    'error category': 'Authentication',
-                    'error message': e.message,
-                    'error context': isLoginMode ? 'Login' : 'Signup'
-                });
+            if (data && (data.role === 'admin' || data.role === 'super-admin')) {
+                window.location.href = '/admin/manage.html';
+            } else {
+                window.location.href = '/index.html';
             }
+        }
+
+        loginForm.onsubmit = async (e) => {
+            e.preventDefault();
+            UI.showLoader(true);
+            try {
+                const cred = await signInWithEmailAndPassword(auth, document.getElementById('login-email').value, document.getElementById('login-password').value);
+                await handleAuthSuccess(cred.user);
+            } catch (err) { showAlert(err.message); UI.showLoader(false); }
         };
 
-        // 🔵 Google Login
+        regForm.onsubmit = async (e) => {
+            e.preventDefault();
+            UI.showLoader(true);
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, document.getElementById('reg-email').value, document.getElementById('reg-password').value);
+                await updateProfile(cred.user, { displayName: document.getElementById('reg-name').value });
+                await handleAuthSuccess(cred.user);
+            } catch (err) { showAlert(err.message); UI.showLoader(false); }
+        };
+
         document.getElementById('google-btn').onclick = async () => {
             try {
-                const result = await signInWithPopup(auth, googleProvider);
-                const isBanned = await checkBanStatus(result.user);
-                if(!isBanned) {
-                    await syncUser(result.user, null, false, 'Google');
-                    window.location.href = 'profile.html';
-                }
-            } catch (e) { 
-                showAlert("ไม่สามารถเชื่อมต่อกับ Google ได้ในขณะนี้", "bg-rose-500/10 text-rose-500"); 
-                // 📈 Amplitude: Error Encountered
-                trackEvent('Error Encountered', {
-                    'error category': 'Authentication',
-                    'error message': e.message,
-                    'error context': 'Google Login'
-                });
-            }
+                const res = await signInWithPopup(auth, googleProvider);
+                await handleAuthSuccess(res.user);
+            } catch (err) { showAlert(err.message); }
         };
 
-        window.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+        window.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); });
     </script>
 </body>
 </html>
